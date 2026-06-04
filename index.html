@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuskay Beauty — Косметика в Оше</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* =========================================
+   1. ТҮПКҮ ӨЗГӨРМӨЛӨР (COLORS & VARIABLES)
+   Сайттын негизги түстөрү, шрифттери, көлөкөлөрү жана темалары (күнгө/түнгө)
+   ========================================= */
+:root {
+  --rose: #C8856A;
+  --rose-light: #E8BCA8;
+  --rose-dark: #A06048;
+  --blush: #F5E6DE;
+  --cream: #FBF7F4;
+  --sand: #EFE4DA;
+  --bg: #FBF7F4;
+  --bg2: #F5EDE6;
+  --text: #1C1410;
+  --text-mid: #5A4438;
+  --text-soft: #9B7B6B;
+  --white: #FFFFFF;
+  --border: #E8D9CF;
+  --shadow-sm: 0 2px 12px rgba(168,100,72,0.08);
+  --shadow: 0 8px 32px rgba(168,100,72,0.12);
+  --shadow-lg: 0 20px 60px rgba(168,100,72,0.18);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --heading: 'Cormorant Garamond', serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+/* Түнкү тема (Dark Mode) үчүн түстөр */
+[data-theme="dark"] {
+  --bg: #160F0B;
+  --bg2: #1F1510;
+  --cream: #1F1510;
+  --blush: #2A1A12;
+  --sand: #251A13;
+  --text: #F5EDE6;
+  --text-mid: #C4A090;
+  --text-soft: #8A6A58;
+  --white: #251A13;
+  --border: #3A2418;
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* =========================================
+   2. ЖАЛПЫ ЖӨНДӨӨЛӨР (GLOBAL RESET)
+   Бардык элементтердин стандарттуу аралыктарын алып салуу жана негизги шрифтти коюу
+   ========================================= */
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  transition:background .3s,color .3s;
+  word-wrap:break-word;
+  hyphens:auto;
+}
+
+/* =========================================
+   3. ЖҮКТӨЛҮҮ ИНДИКАТОРУ (PRELOADER)
+   Сайт ачылганда чыгуучу гүл жана жүктөлүү тилкеси
+   ========================================= */
+.preloader {
+  position:fixed; inset:0;
+  background:linear-gradient(135deg,var(--blush) 0%,var(--cream) 50%,var(--sand) 100%);
+  z-index:99999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition:opacity .8s var(--ease),visibility .8s;
+}
+.preloader.hidden { opacity:0; visibility:hidden; }
+[data-theme="dark"] .preloader { background:linear-gradient(135deg,#2A1A12 0%,#160F0B 50%,#1F1510 100%); }
+.preloader-flower {
+  width:120px; height:120px;
+  background:linear-gradient(135deg,var(--rose),var(--rose-light));
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem;
+  animation:rotateFlower 8s linear infinite, flowerPulse 2s ease-in-out infinite;
+  box-shadow:0 20px 60px rgba(200,133,106,.3);
+}
+.preloader-text {
+  font-family:var(--heading); font-size:2rem; margin-top:32px; color:var(--rose);
+  font-weight:600; letter-spacing:2px; animation:fadeInText 1.5s ease; text-align:center; padding:0 20px;
+}
+.preloader-bar {
+  width:200px; height:3px; background:var(--border); border-radius:50px;
+  margin-top:24px; overflow:hidden; position:relative;
+}
+.preloader-bar::after {
+  content:''; position:absolute; left:0; top:0; height:100%; width:60%;
+  background:linear-gradient(90deg,var(--rose),var(--rose-light));
+  animation:loadBar 2s ease-in-out infinite;
+}
+
+/* Preloader анимациялары */
+@keyframes rotateFlower { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes flowerPulse { 0%,100%{transform:scale(1) rotate(var(--rotation,0deg))} 50%{transform:scale(1.1) rotate(var(--rotation,0deg))} }
+@keyframes fadeInText { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes loadBar { 0%{transform:translateX(-100%)} 100%{transform:translateX(250%)} }
+
+/* =========================================
+   4. ЖЫЛДЫРУУ ТИЛКЕСИ (SCROLLBAR)
+   Оң жактагы ылдый-өйдө жылдыруу тилкесин кооздоо
+   ========================================= */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background:var(--rose-light); border-radius:10px; }
+
+/* =========================================
+   5. АНИМАЦИЯЛАР (KEYFRAMES)
+   Элементтердин кыймылы үчүн негизги анимациялар
+   ========================================= */
+@keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes slideRight { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes toastIn { from{opacity:0;transform:translateX(120%)} to{opacity:1;transform:translateX(0)} }
+@keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(200,133,106,.3)} 50%{box-shadow:0 0 40px rgba(200,133,106,.6)} }
+@keyframes cardAppear { from{opacity:0;transform:translateY(30px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes imgZoomIn { from{opacity:0;transform:scale(1.15)} to{opacity:1;transform:scale(1)} }
+@keyframes successPop { 0%{transform:scale(.5);opacity:0} 50%{transform:scale(1.15)} 100%{transform:scale(1);opacity:1} }
+@keyframes shimmerLoad { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+
+/* Анимацияны колдонуучу классдар */
+.fade-up { animation:fadeUp .7s var(--ease) both; }
+.fade-up-d1 { animation-delay:.1s; }
+.fade-up-d2 { animation-delay:.2s; }
+.fade-up-d3 { animation-delay:.3s; }
+.fade-up-d4 { animation-delay:.4s; }
+.product-card { animation:cardAppear .6s var(--ease) both; }
+/* Товар карталарынын кезектеши менен чыгышы */
+.products-grid .product-card:nth-child(1){animation-delay:.05s}
+.products-grid .product-card:nth-child(2){animation-delay:.1s}
+.products-grid .product-card:nth-child(3){animation-delay:.15s}
+/* ... (калып калгандары ушул сыяктуу) ... */
+.product-card .p-img img { animation:imgZoomIn .8s var(--ease) both; animation-delay:.2s; }
+
+/* =========================================
+   6. БАШКАЛЫК ЖАНА НАВИГАЦИЯ (HEADER)
+   Жогорку меню, логотип, издөө жана баскычтар
+   ========================================= */
+.header { position:fixed; top:0; left:0; right:0; z-index:1000; transition:all .4s var(--ease); }
+.header-top { background:var(--rose); color:var(--white); text-align:center; padding:7px 0; font-size:0.78rem; letter-spacing:.5px; font-weight:500; line-height:1.4; }
+.header-top a { color:inherit; text-decoration:none; }
+.header-main { background:rgba(251,247,244,0.92); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); padding:0 40px; }
+[data-theme="dark"] .header-main { background:rgba(22,15,11,0.92); }
+.header.scrolled .header-main { box-shadow:var(--shadow-sm); }
+.nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:14px 0; }
+.logo { text-decoration:none; color:var(--text); display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.logo-mark { width:38px; height:38px; background:linear-gradient(135deg,var(--rose),var(--rose-light)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; animation:glow 3s ease-in-out infinite; }
+.logo-text { font-family:var(--heading); font-size:1.6rem; font-weight:600; letter-spacing:-.5px; line-height:1; }
+.logo-text span { color:var(--rose); }
+.nav-links { display:flex; list-style:none; gap:20px; align-items:center; justify-content:center; text-align:center; }
+.nav-links a { text-decoration:none; color:var(--text-mid); font-size:0.9rem; font-weight:500; letter-spacing:.3px; transition:color .25s; position:relative; cursor:pointer; white-space:nowrap; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px; background:var(--rose); transition:width .3s var(--ease); }
+.nav-links a:hover, .nav-links a.active { color:var(--rose); }
+.nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+.nav-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.nav-btn { background:none; border:none; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-mid); font-size:0.95rem; transition:all .25s; position:relative; }
+.nav-btn:hover { background:var(--blush); color:var(--rose); }
+.badge { position:absolute; top:2px; right:2px; background:var(--rose); color:#fff; font-size:.6rem; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.search-wrap { position:relative; display:flex; align-items:center; }
+.search-input { padding:8px 14px 8px 36px; border:1.5px solid var(--border); border-radius:50px; background:var(--bg2); font-family:var(--body); font-size:.8rem; color:var(--text); outline:none; width:100%; transition:all .3s; display:block; }
+.search-input:focus { border-color:var(--rose); background:var(--white); }
+.search-input::placeholder { color:var(--text-soft); }
+.search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-soft); font-size:.75rem; pointer-events:none; }
+.hamburger { display:none; background:none; border:none; cursor:pointer; color:var(--text); font-size:1.3rem; padding:8px; z-index:1001; }
+.lang-toggle { background:none; border:none; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-mid); font-size:.85rem; font-weight:600; transition:all .25s; }
+.lang-toggle:hover { background:var(--blush); color:var(--rose); }
+.header-search-bar { padding:10px 0; display:flex; justify-content:center; }
+.header-search-bar .search-wrap { width:100%; max-width:480px; }
+
+/* =========================================
+   7. МОБИЛДИК МЕНЮ (MOBILE MENU)
+   Телефондо ачылуучу каптал меню
+   ========================================= */
+.mob-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1500; opacity:0; transition:opacity .3s; }
+.mob-overlay.open { display:flex; opacity:1; }
+.mob-panel { position:fixed; top:0; right:0; width:280px; height:100%; background:var(--bg); z-index:1600; transform:translateX(100%); transition:transform .4s var(--ease); padding:20px; overflow-y:auto; box-shadow:var(--shadow-lg); }
+.mob-overlay.open .mob-panel { transform:translateX(0); }
+.mob-close { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text); margin-bottom:24px; text-align:right; width:100%; }
+.mob-links { list-style:none; display:flex; flex-direction:column; gap:4px; }
+.mob-links a { display:block; padding:12px 14px; border-radius:var(--radius-sm); text-decoration:none; color:var(--text-mid); font-weight:500; transition:all .2s; cursor:pointer; font-size:0.95rem; line-height:1.4; }
+.mob-links a:hover { background:var(--blush); color:var(--rose); }
+
+/* =========================================
+   8. МОБИЛДИК ЧЫПКА МЕНЮСУ (MOBILE FILTER)
+   Каталогдогу чыпкаларды телефондо ачуу
+   ========================================= */
+.mob-filter-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:2000; opacity:0; transition:opacity .3s; }
+.mob-filter-overlay.open { display:block; opacity:1; }
+.mob-filter-panel { position:fixed; top:0; right:0; width:85%; max-width:320px; height:100%; background:var(--bg); z-index:2100; transform:translateX(100%); transition:transform .4s var(--ease); padding:24px 20px; overflow-y:auto; box-shadow:var(--shadow-lg); }
+.mob-filter-overlay.open .mob-filter-panel { transform:translateX(0); }
+.mob-filter-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.mob-filter-header h3 { font-family:var(--heading); font-size:1.4rem; color:var(--text); display:flex; align-items:center; gap:8px; }
+.mob-filter-header h3 i { color:var(--rose); }
+.mob-filter-close { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text); width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+.mob-filter-close:hover { background:var(--blush); color:var(--rose); }
+.mob-filter-actions { display:flex; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid var(--border); }
+
+/* =========================================
+   9. БАРАКЧАЛАРДЫН СТРУКТУРАСЫ (PAGE LAYOUT)
+   Ар бир бөлүмдү жашыруу/көрсөтүү жана жабуу баскычы
+   ========================================= */
+.page { display:none; padding-top:130px; min-height:100vh; }
+.page.active { display:block; animation:fadeIn .4s ease; }
+.page-close-wrap { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+.page-close-btn { background:var(--white); border:1.5px solid var(--border); width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-mid); font-size:1rem; transition:all .25s; flex-shrink:0; }
+[data-theme="dark"] .page-close-btn { background:var(--bg2); }
+.page-close-btn:hover { background:var(--rose); color:#fff; border-color:var(--rose); transform:rotate(90deg); }
+
+/* =========================================
+   10. БАШКЫ БАННЕР (HERO SECTION)
+   Сайттын эң жогорку чоң сүрөттүү бөлүгү
+   ========================================= */
+.hero { min-height:calc(100vh - 130px); display:flex; align-items:center; position:relative; overflow:hidden; padding:40px 20px; }
+.hero-bg { position:absolute; inset:0; background:linear-gradient(135deg,var(--blush) 0%,var(--cream) 45%,var(--sand) 100%); }
+[data-theme="dark"] .hero-bg { background:linear-gradient(135deg,#2A1A12 0%,#160F0B 50%,#1F1510 100%); }
+.hero-orb1 { position:absolute; width:400px; height:400px; border-radius:50%; background:radial-gradient(circle,rgba(200,133,106,.18) 0%,transparent 70%); top:-80px; right:-40px; animation:float 8s ease-in-out infinite; }
+.hero-orb2 { position:absolute; width:250px; height:250px; border-radius:50%; background:radial-gradient(circle,rgba(200,133,106,.12) 0%,transparent 70%); bottom:-40px; left:10%; animation:float 10s ease-in-out infinite reverse; }
+.hero-line { position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(to bottom,transparent,var(--rose),transparent); }
+.hero-inner { position:relative; z-index:2; max-width:1200px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+.hero-badge { display:inline-flex; align-items:center; gap:6px; background:var(--white); border:1px solid var(--border); border-radius:50px; padding:6px 16px; font-size:.78rem; font-weight:600; color:var(--rose); margin-bottom:18px; box-shadow:var(--shadow-sm); white-space:nowrap; line-height:1; flex-wrap:nowrap; }
+.hero-badge span { width:6px; height:6px; border-radius:50%; background:var(--rose); animation:pulse 2s infinite; flex-shrink:0; }
+.hero h1 { font-family:var(--heading); font-size:clamp(2.4rem,5vw,3.8rem); font-weight:500; line-height:1.2; margin-bottom:16px; color:var(--text); word-wrap:break-word; }
+.hero h1 em { color:var(--rose); font-style:italic; white-space:nowrap; }
+.hero p { font-size:1rem; color:var(--text-soft); margin-bottom:28px; max-width:420px; line-height:1.6; word-wrap:break-word; }
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:32px; }
+.hero-stats { display:flex; gap:32px; flex-wrap:wrap; }
+.stat-num { font-family:var(--heading); font-size:1.8rem; font-weight:600; color:var(--rose); display:block; }
+.stat-lbl { font-size:.75rem; color:var(--text-soft); text-transform:uppercase; letter-spacing:.5px; display:block; }
+.hero-visual { position:relative; }
+.hero-img-wrap { border-radius:var(--radius); overflow:hidden; height:420px; box-shadow:var(--shadow-lg); position:relative; }
+.hero-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 8s ease; }
+.hero-img-wrap:hover img { transform:scale(1.05); }
+.hero-float-card { position:absolute; bottom:-15px; left:-20px; background:var(--white); border-radius:var(--radius-sm); padding:12px 16px; box-shadow:var(--shadow); display:flex; align-items:center; gap:10px; animation:float 6s ease-in-out infinite; max-width:220px; }
+[data-theme="dark"] .hero-float-card { background:var(--bg2); }
+.hero-float-card i { color:var(--rose); font-size:1.1rem; flex-shrink:0; }
+.hero-float-card strong { display:block; font-size:.82rem; font-weight:600; line-height:1.2; }
+.hero-float-card span { font-size:.72rem; color:var(--text-soft); display:block; line-height:1.2; }
+
+/* =========================================
+   11. БАСКЫЧТАР (BUTTONS)
+   Сайттагы бардык баскычтардын стилдери
+   ========================================= */
+.btn { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border:none; border-radius:50px; font-family:var(--body); font-size:.9rem; font-weight:500; cursor:pointer; transition:all .3s var(--ease); text-decoration:none; letter-spacing:.3px; white-space:nowrap; }
+.btn-primary { background:var(--rose); color:#fff; }
+.btn-primary:hover { background:var(--rose-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(168,100,72,.3); }
+.btn-outline { background:transparent; color:var(--rose); border:1.5px solid var(--rose); }
+.btn-outline:hover { background:var(--rose); color:#fff; transform:translateY(-2px); }
+.btn-ghost { background:transparent; color:var(--text-mid); border:1.5px solid var(--border); }
+.btn-ghost:hover { border-color:var(--rose); color:var(--rose); }
+.btn-sm { padding:8px 18px; font-size:.82rem; }
+.btn-full { width:100%; justify-content:center; }
+.btn-whatsapp { background:#25D366; color:#fff; }
+.btn-whatsapp:hover { background:#1da851; transform:translateY(-2px); }
+
+/* =========================================
+   12. БӨЛҮМДӨР ЖАНА КОНТЕЙНЕРЛЕР (SECTIONS)
+   "Категориялар", "Хиты продаж" сыяктуу бөлүктөр
+   ========================================= */
+.section { padding:70px 20px; }
+.container { max-width:1200px; margin:0 auto; padding:0 10px; }
+.section-tag { font-size:.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--rose); margin-bottom:10px; }
+.section-title { font-family:var(--heading); font-size:clamp(1.8rem,3.5vw,2.4rem); font-weight:500; color:var(--text); margin-bottom:8px; line-height:1.2; word-wrap:break-word; }
+.section-sub { color:var(--text-soft); font-size:.95rem; margin-bottom:40px; line-height:1.6; word-wrap:break-word; }
+.section-head { margin-bottom:40px; }
+
+/* =========================================
+   13. ТАЙМЕР (COUNTDOWN)
+   Арзандатуунун бүтүү убактысын көрсөтүүчү блок
+   ========================================= */
+.countdown { display:flex; gap:10px; margin:14px 0; flex-wrap:wrap; }
+.countdown-item { background:var(--white); border-radius:var(--radius-sm); padding:10px 14px; text-align:center; min-width:58px; box-shadow:var(--shadow-sm); }
+[data-theme="dark"] .countdown-item { background:var(--bg2); }
+.countdown-item .num { font-family:var(--heading); font-size:1.3rem; font-weight:700; color:var(--rose); display:block; line-height:1; }
+.countdown-item .lbl { font-size:.62rem; color:var(--text-soft); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+/* =========================================
+   14. МААЛЫМАТ БАРАКЧАЛАРЫ (INFO PAGES)
+   "О нас", "Доставка", "Контакты" беттеринин стили
+   ========================================= */
+.info-page { padding:50px 20px 70px; max-width:900px; margin:0 auto; }
+.info-page h1 { font-family:var(--heading); font-size:2.2rem; margin-bottom:14px; color:var(--text); word-wrap:break-word; line-height:1.3; }
+.info-page .lead { font-size:1.05rem; color:var(--text-soft); margin-bottom:36px; line-height:1.7; word-wrap:break-word; }
+.info-page h2 { font-family:var(--heading); font-size:1.5rem; margin:28px 0 12px; word-wrap:break-word; }
+.info-page p { color:var(--text-mid); line-height:1.75; margin-bottom:1016px; word-wrap:break-word; }
+.info-page ul { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:24px; }
+.info-page ul li { padding-left:24px; position:relative; color:var(--text-mid); line-height:1.65; word-wrap:break-word; }
+.info-page ul li::before { content:'✦'; position:absolute; left:0; color:var(--rose); font-size:.58rem; top:5px; }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin:28px 0; }
+.info-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:22px 18px; text-align:center; transition:all .3s; }
+[data-theme="dark"] .info-card { background:var(--bg2); }
+.info-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+.info-card-icon { font-size:1.9rem; margin-bottom:12px; }
+.info-card h3 { font-family:var(--heading); font-size:1.05rem; margin-bottom:6px; word-wrap:break-word; }
+.info-card p { font-size:.82rem; color:var(--text-soft); line-height:1.5; word-wrap:break-word; }
+
+/* =========================================
+   15. БРЕНДДЕР (BRANDS)
+   Бренддердин логотиптери тизилген торчо
+   ========================================= */
+.brands-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; margin-top:28px; }
+.brand-chip { background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:18px; text-align:center; transition:all .3s; cursor:pointer; }
+[data-theme="dark"] .brand-chip { background:var(--bg2); }
+.brand-chip:hover { border-color:var(--rose); transform:translateY(-3px); box-shadow:var(--shadow-sm); }
+.brand-chip img { width:54px; height:54px; object-fit:contain; margin-bottom:10px; filter:grayscale(20%); }
+.brand-chip h4 { font-size:.85rem; font-weight:600; color:var(--text); line-height:1.2; word-wrap:break-word; }
+.brand-chip span { font-size:.72rem; color:var(--text-soft); display:block; line-height:1.2; }
+
+/* =========================================
+   16. КАТЕГОРИЯЛАР (CATEGORIES)
+   "Для лица", "Для волос" ж.б. тегерек сүрөттүү блоктор
+   ========================================= */
+.cats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:16px; }
+.cat-card { background:var(--white); border-radius:var(--radius); padding:22px 16px; text-align:center; cursor:pointer; transition:all .35s var(--ease); border:1.5px solid transparent; position:relative; overflow:hidden; }
+[data-theme="dark"] .cat-card { background:var(--bg2); }
+.cat-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--blush),var(--cream)); opacity:0; transition:opacity .3s; }
+[data-theme="dark"] .cat-card::before { background:linear-gradient(135deg,#2A1A12,#1F1510); }
+.cat-card:hover { transform:translateY(-6px); box-shadow:var(--shadow); border-color:var(--rose-light); }
+.cat-card:hover::before { opacity:1; }
+.cat-img { width:64px; height:64px; border-radius:50%; overflow:hidden; margin:0 auto 12px; position:relative; z-index:1; border:2px solid var(--border); }
+.cat-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.cat-card:hover .cat-img img { transform:scale(1.12); }
+.cat-card h3 { font-size:.9rem; font-weight:600; position:relative; z-index:1; margin-bottom:3px; line-height:1.2; word-wrap:break-word; }
+.cat-card p { font-size:.72rem; color:var(--text-soft); position:relative; z-index:1; line-height:1.2; }
+
+/* =========================================
+   17. ТОВАРЛАР ТОРЧОСУ ЖАНА КАРТАЛАРЫ (PRODUCTS GRID)
+   Каталогдогу жана башкы беттеги товарлардын көрүнүшү
+   ========================================= */
+.products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+.product-card { background:var(--white); border-radius:var(--radius); overflow:hidden; border:1.5px solid var(--border); transition:all .35s var(--ease); position:relative; }
+[data-theme="dark"] .product-card { background:var(--bg2); }
+.product-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:transparent; }
+.p-badge { position:absolute; top:12px; left:12px; z-index:3; padding:4px 12px; border-radius:50px; font-size:.68rem; font-weight:700; letter-spacing:.5px; }
+.p-badge.sale { background:#E85555; color:#fff; }
+.p-badge.new- { background:#4CAF7D; color:#fff; }
+.p-badge.hit { background:var(--rose); color:#fff; }
+.p-img { height:240px; overflow:hidden; position:relative; cursor:pointer; background:linear-gradient(135deg,var(--blush),var(--sand)); }
+.p-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+.product-card:hover .p-img img { transform:scale(1.06); }
+.p-overlay { position:absolute; inset:0; background:rgba(168,100,72,.85); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .3s; font-size:.78rem; font-weight:600; color:#fff; letter-spacing:.5px; padding:10px; text-align:center; }
+.product-card:hover .p-overlay { opacity:1; }
+.p-wish { position:absolute; top:12px; right:12px; z-index:3; width:32px; height:32px; background:var(--white); border:none; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow-sm); transition:all .25s; color:var(--text-soft); }
+[data-theme="dark"] .p-wish { background:var(--bg2); }
+.p-wish:hover, .p-wish.active { background:#FF6B6B; color:#fff; }
+.p-info { padding:16px; }
+.p-brand { font-size:.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--rose); margin-bottom:5px; }
+.p-name { font-size:.92rem; font-weight:600; line-height:1.35; margin-bottom:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-wrap:break-word; }
+.p-stars { display:flex; align-items:center; gap:3px; margin-bottom:10px; }
+.p-stars i { color:#E8A838; font-size:.68rem; }
+.p-stars span { font-size:.72rem; color:var(--text-soft); margin-left:4px; }
+.p-price { display:flex; align-items:baseline; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.price-now { font-size:1.05rem; font-weight:700; color:var(--text); }
+.price-old { font-size:.78rem; color:var(--text-soft); text-decoration:line-through; }
+.price-pct { font-size:.68rem; background:rgba(232,85,85,.12); color:#E85555; padding:2px 8px; border-radius:50px; font-weight:700; }
+.p-actions { display:flex; gap:8px; }
+.p-actions .btn { flex:1; padding:8px 12px; font-size:.78rem; }
+
+/* =========================================
+   18. КАТАЛОГ ЖАНА ЧЫПКАЛАР (CATALOG & FILTERS)
+   Сол жактагы фильтр панел жана сорттоо
+   ========================================= */
+.catalog-wrap { padding:35px 20px 70px; }
+.catalog-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:14px; }
+.catalog-head h1 { font-family:var(--heading); font-size:2rem; word-wrap:break-word; }
+.catalog-controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.sel { padding:8px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); background:var(--white); font-family:var(--body); font-size:.85rem; color:var(--text); outline:none; cursor:pointer; max-width:150px; }
+[data-theme="dark"] .sel { background:var(--bg2); }
+.sel:focus { border-color:var(--rose); }
+.count-badge { font-size:.82rem; color:var(--text-soft); white-space:nowrap; }
+.catalog-layout { display:grid; grid-template-columns:220px 1fr; gap:24px; }
+.filters-panel { background:var(--white); border-radius:var(--radius); padding:20px; border:1.5px solid var(--border); height:fit-content; position:sticky; top:130px; }
+[data-theme="dark"] .filters-panel { background:var(--bg2); }
+.filter-group { margin-bottom:18px; border-bottom:1px solid var(--border); padding-bottom:18px; }
+.filter-group:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.filter-label { font-weight:600; font-size:.82rem; margin-bottom:12px; color:var(--text); line-height:1.3; display:flex; justify-content:space-between; align-items:center; }
+.filter-opts { display:flex; flex-direction:column; gap:7px; }
+.f-opt { display:flex; align-items:center; gap:9px; cursor:pointer; font-size:.82rem; color:var(--text-mid); line-height:1.3; }
+.f-opt input[type=checkbox] { appearance:none; width:17px; height:17px; border:1.5px solid var(--border); border-radius:4px; cursor:pointer; flex-shrink:0; transition:all .2s; position:relative; }
+.f-opt input[type=checkbox]:checked { background:var(--rose); border-color:var(--rose); }
+.f-opt input[type=checkbox]:checked::after { content:'✓'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; font-size:.7rem; font-weight:bold; }
+.f-opt:hover { color:var(--rose); }
+.price-inputs { display:flex; gap:8px; align-items:center; }
+.price-inputs input { width:100%; padding:7px 10px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--body); font-size:.8rem; outline:none; background:var(--bg); color:var(--text); }
+.price-inputs input:focus { border-color:var(--rose); }
+.clear-filter-btn { background:none; border:none; color:var(--rose); cursor:pointer; font-size:.75rem; padding:2px 6px; border-radius:4px; transition:all .2s; }
+.clear-filter-btn:hover { background:var(--blush); }
+
+/* =========================================
+   19. ТОВАРДЫН ТОЛУК МААЛЫМАТЫ (PRODUCT DETAIL)
+   Товарды басканда ачылуучу чоң сүрөт жана маалымат
+   ========================================= */
+.detail-wrap { padding:35px 20px 70px; }
+.breadcrumb { display:flex; align-items:center; gap:8px; margin-bottom:28px; font-size:.78rem; color:var(--text-soft); flex-wrap:wrap; line-height:1.4; }
+.breadcrumb a { color:var(--text-soft); text-decoration:none; cursor:pointer; transition:color .2s; word-wrap:break-word; }
+.breadcrumb a:hover { color:var(--rose); }
+.breadcrumb .sep { opacity:.4; }
+.breadcrumb .cur { color:var(--text); font-weight:500; }
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:45px; margin-bottom:45px; }
+.gallery { position:sticky; top:130px; }
+.main-img { height:420px; border-radius:var(--radius); overflow:hidden; background:linear-gradient(135deg,var(--blush),var(--sand)); margin-bottom:14px; }
+.main-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+.main-img:hover img { transform:scale(1.03); }
+.thumbs { display:flex; gap:10px; }
+.thumb { width:68px; height:68px; border-radius:var(--radius-sm); overflow:hidden; cursor:pointer; border:2px solid transparent; transition:all .2s; background:var(--bg2); }
+.thumb img { width:100%; height:100%; object-fit:cover; }
+.thumb:hover, .thumb.active { border-color:var(--rose); }
+.d-brand { font-size:.72rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--rose); margin-bottom:8px; }
+.d-name { font-family:var(--heading); font-size:2rem; font-weight:500; line-height:1.25; margin-bottom:12px; word-wrap:break-word; }
+.d-rating { display:flex; align-items:center; gap:8px; margin-bottom:18px; font-size:.82rem; color:var(--text-soft); }
+.d-rating .stars { color:#E8A838; letter-spacing:2px; }
+.d-price { display:flex; align-items:baseline; gap:14px; padding:18px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:22px; flex-wrap:wrap; }
+.d-price .now { font-family:var(--heading); font-size:2rem; font-weight:600; color:var(--rose-dark); }
+.d-price .old { font-size:1.05rem; color:var(--text-soft); text-decoration:line-through; }
+.d-desc { color:var(--text-mid); font-size:.95rem; line-height:1.75; margin-bottom:22px; word-wrap:break-word; }
+.d-meta { display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+.d-meta-row { display:flex; align-items:center; gap:12px; font-size:.88rem; line-height:1.3; }
+.d-meta-row i { color:var(--rose); width:18px; text-align:center; flex-shrink:0; }
+.d-meta-row strong { color:var(--text); }
+.qty-row { display:flex; align-items:center; gap:12px; margin-bottom:22px; flex-wrap:wrap; }
+.qty-row label { font-weight:600; font-size:.88rem; }
+.qty-ctrl { display:flex; align-items:center; gap:4px; }
+.qty-btn { width:36px; height:36px; border:1.5px solid var(--border); background:var(--white); border-radius:var(--radius-sm); font-size:1rem; cursor:pointer; transition:all .2s; display:flex; align-items:center; justify-content:center; color:var(--text); }
+[data-theme="dark"] .qty-btn { background:var(--bg2); }
+.qty-btn:hover { border-color:var(--rose); color:var(--rose); }
+.qty-in { width:52px; height:36px; text-align:center; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--body); font-size:.95rem; font-weight:600; outline:none; background:var(--white); color:var(--text); }
+[data-theme="dark"] .qty-in { background:var(--bg2); }
+.d-actions { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+.d-actions .btn { flex:1; }
+.d-social { display:flex; gap:10px; flex-wrap:wrap; }
+.d-social .btn { flex:1; font-size:.82rem; }
+
+/* =========================================
+   20. ВКЛАДКАЛАР (TABS)
+   "Описание", "Состав", "Отзывы" өтүүчү жерлер
+   ========================================= */
+.tabs { margin-top:45px; }
+.tab-nav { display:flex; border-bottom:1.5px solid var(--border); margin-bottom:26px; overflow-x:auto; }
+.tab-btn { padding:11px 20px; background:none; border:none; font-family:var(--body); font-size:.88rem; font-weight:500; color:var(--text-soft); cursor:pointer; position:relative; white-space:nowrap; transition:color .2s; }
+.tab-btn::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px; background:var(--rose); transform:scaleX(0); transition:transform .3s; }
+.tab-btn.active { color:var(--rose); }
+.tab-btn.active::after { transform:scaleX(1); }
+.tab-pane { display:none; }
+.tab-pane.active { display:block; animation:fadeIn .3s ease; }
+
+/* =========================================
+   21. КУРАМ ЖАНА ПИКИРЛЕР (INGREDIENTS & REVIEWS)
+   Товардын курамы жана колдонуучулардын комментарийлери
+   ========================================= */
+.ing-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.ing-tag { padding:6px 14px; background:var(--blush); border-radius:50px; font-size:.78rem; color:var(--text-mid); white-space:nowrap; }
+[data-theme="dark"] .ing-tag { background:var(--sand); }
+.review { padding:16px 0; border-bottom:1px solid var(--border); }
+.review:last-of-type { border-bottom:none; }
+.review-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.r-avatar { width:36px; height:36px; background:var(--blush); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--rose-dark); font-size:.82rem; flex-shrink:0; }
+.r-name { font-weight:600; font-size:.88rem; }
+.r-date { font-size:.72rem; color:var(--text-soft); }
+.r-stars { color:#E8A838; font-size:.72rem; margin-bottom:5px; letter-spacing:2px; }
+.r-text { color:var(--text-mid); font-size:.88rem; line-height:1.65; word-wrap:break-word; }
+.review-form { margin-top:26px; background:var(--bg2); border-radius:var(--radius); padding:26px; }
+.review-form h3 { font-family:var(--heading); font-size:1.35rem; margin-bottom:18px; word-wrap:break-word; }
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-weight:500; font-size:.8rem; margin-bottom:6px; }
+.form-group input, .form-group textarea, .form-group select { width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--body); font-size:.88rem; outline:none; background:var(--white); color:var(--text); transition:border-color .2s; }
+[data-theme="dark"] .form-group input, [data-theme="dark"] .form-group textarea, [data-theme="dark"] .form-group select { background:var(--bg2); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--rose); }
+.form-group textarea { resize:vertical; min-height:85px; }
+.star-pick { display:flex; gap:8px; font-size:1.25rem; cursor:pointer; }
+.star-pick i { color:var(--border); transition:color .2s; }
+.star-pick i.lit { color:#E8A838; }
+
+/* =========================================
+   22. СЕБЕТ (CART)
+   Товарларды сатып алуу себети
+   ========================================= */
+.cart-wrap { padding:35px 20px 70px; }
+.cart-layout { display:grid; grid-template-columns:1fr 340px; gap:28px; }
+.cart-items { display:flex; flex-direction:column; gap:14px; }
+.cart-item { background:var(--white); border-radius:var(--radius); padding:16px; border:1.5px solid var(--border); display:flex; gap:16px; transition:box-shadow .3s; }
+[data-theme="dark"] .cart-item { background:var(--bg2); }
+.cart-item:hover { box-shadow:var(--shadow-sm); }
+.ci-img { width:85px; height:85px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--blush); }
+.ci-img img { width:100%; height:100%; object-fit:cover; }
+.ci-info { flex:1; min-width:0; }
+.ci-brand { font-size:.68rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--rose); }
+.ci-name { font-weight:600; font-size:.92rem; margin:3px 0 6px; line-height:1.35; word-wrap:break-word; }
+.ci-price { font-weight:700; font-size:1rem; color:var(--text); }
+.ci-foot { display:flex; align-items:center; gap:14px; margin-top:10px; flex-wrap:wrap; }
+.ci-del { background:none; border:none; color:var(--text-soft); cursor:pointer; font-size:.82rem; transition:color .2s; }
+.ci-del:hover { color:#E85555; }
+.cart-empty { text-align:center; padding:65px 18px; background:var(--white); border-radius:var(--radius); border:1.5px solid var(--border); }
+[data-theme="dark"] .cart-empty { background:var(--bg2); }
+.cart-empty i { font-size:3.2rem; color:var(--rose-light); margin-bottom:18px; }
+.cart-empty h3 { font-family:var(--heading); font-size:1.35rem; margin-bottom:8px; word-wrap:break-word; }
+.cart-empty p { color:var(--text-soft); margin-bottom:22px; line-height:1.55; word-wrap:break-word; }
+.cart-summary { background:var(--white); border-radius:var(--radius); padding:26px; border:1.5px solid var(--border); height:fit-content; position:sticky; top:130px; }
+[data-theme="dark"] .cart-summary { background:var(--bg2); }
+.cart-summary h3 { font-family:var(--heading); font-size:1.25rem; margin-bottom:18px; word-wrap:break-word; }
+.s-row { display:flex; justify-content:space-between; margin-bottom:10px; font-size:.88rem; }
+.s-row.total { font-size:1.05rem; font-weight:700; padding-top:14px; border-top:1.5px solid var(--border); margin-top:14px; }
+.s-row .lbl { color:var(--text-soft); }
+.promo-row { display:flex; gap:8px; margin:14px 0; }
+.promo-row input { flex:1; padding:8px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--body); font-size:.82rem; outline:none; background:var(--bg); color:var(--text); }
+.promo-row input:focus { border-color:var(--rose); }
+.free-del-bar { background:var(--blush); border-radius:var(--radius-sm); padding:10px 14px; font-size:.78rem; color:var(--rose-dark); margin:12px 0; text-align:center; line-height:1.35; word-wrap:break-word; }
+[data-theme="dark"] .free-del-bar { background:#2A1A12; }
+
+/* =========================================
+   23. ЗАКАЗ БЕРҮҮ (CHECKOUT)
+   Кардардын маалыматын жана төлөө ыкмасын тандоо
+   ========================================= */
+.checkout-wrap { padding:35px 20px 70px; }
+.checkout-layout { display:grid; grid-template-columns:1fr 360px; gap:28px; }
+.checkout-form { background:var(--white); border-radius:var(--radius); padding:30px; border:1.5px solid var(--border); }
+[data-theme="dark"] .checkout-form { background:var(--bg2); }
+.checkout-form h2 { font-family:var(--heading); font-size:1.5rem; margin-bottom:22px; word-wrap:break-word; }
+.form-section { margin-bottom:26px; }
+.f-section-title { font-weight:600; font-size:.88rem; margin-bottom:16px; display:flex; align-items:center; gap:8px; line-height:1.3; }
+.f-section-title i { color:var(--rose); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }  
+.delivery-opts { display:flex; flex-direction:column; gap:10px; }
+.d-opt { border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; cursor:pointer; display:flex; align-items:center; gap:14px; transition:all .2s; }
+.d-opt:hover, .d-opt.sel { border-color:var(--rose); background:var(--blush); }
+[data-theme="dark"] .d-opt:hover, [data-theme="dark"] .d-opt.sel { background:#2A1A12; }
+.d-opt input[type=radio] { accent-color:var(--rose); }
+.d-opt-info { flex:1; min-width:0; }
+.d-opt-info h4 { font-weight:600; font-size:.88rem; margin-bottom:3px; line-height:1.25; word-wrap:break-word; }
+.d-opt-info p { font-size:.78rem; color:var(--text-soft); line-height:1.25; }
+.d-opt-price { font-weight:700; color:var(--rose-dark); font-size:.88rem; flex-shrink:0; }
+.payment-methods { display:flex; gap:12px; margin:16px 0; flex-wrap:wrap; }
+.payment-method { flex:1; min-width:150px; border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; cursor:pointer; display:flex; align-items:center; gap:10px; transition:all .2s; text-align:center; }
+.payment-method:hover, .payment-method.sel { border-color:var(--rose); background:var(--blush); }
+[data-theme="dark"] .payment-method:hover, [data-theme="dark"] .payment-method.sel { background:#2A1A12; }
+.payment-method input[type=radio] { accent-color:var(--rose); }
+.payment-method i { font-size:1.35rem; color:var(--rose); }
+.payment-method span { display:block; font-weight:500; font-size:.82rem; line-height:1.25; }
+.payment-method small { display:block; font-size:.68rem; color:var(--text-soft); line-height:1.25; }
+
+/* =========================================
+   24. АКЦИЯЛАР БӨЛҮМҮ (PROMO SECTION)
+   "Скидка 20%" деген чоң жарнамалык блок
+   ========================================= */
+.promo-wrap { padding:18px 20px 70px; }
+.promo-card { background:linear-gradient(135deg,var(--rose-dark) 0%,var(--rose) 50%,var(--rose-light) 100%); border-radius:var(--radius); padding:45px 28px; display:grid; grid-template-columns:1fr 1fr; gap:35px; align-items:center; position:relative; overflow:hidden; color:#fff; }
+.promo-card::before { content:''; position:absolute; top:-40%; right:-10%; width:320px; height:320px; border-radius:50%; background:rgba(255,255,255,.08); }
+.promo-card::after { content:''; position:absolute; bottom:-30%; left:30%; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.06); }
+.promo-text { position:relative; z-index:1; }
+.promo-text h2 { font-family:var(--heading); font-size:2rem; margin-bottom:12px; line-height:1.25; word-wrap:break-word; }
+.promo-text p { opacity:.9; margin-bottom:22px; line-height:1.65; font-size:.95rem; word-wrap:break-word; }
+.promo-code-badge { display:inline-block; background:rgba(255,255,255,.2); border:1.5px solid rgba(255,255,255,.4); border-radius:8px; padding:8px 18px; font-weight:700; letter-spacing:2px; font-size:1rem; margin-bottom:18px; }
+.promo-card .btn { background:#fff; color:var(--rose-dark); }
+.promo-card .btn:hover { background:var(--cream); transform:translateY(-2px); }
+.promo-img { position:relative; z-index:1; text-align:center; }
+.promo-img img { max-width:100%; border-radius:var(--radius); box-shadow:var(--shadow-lg); }
+
+/* =========================================
+   25. АРТЫКЧЫЛЫКТАР (FEATURES)
+   "Быстрая доставка", "100% оригинал" деген 4 блок
+   ========================================= */
+.features-wrap { padding:0 20px 70px; }
+.feats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.feat { text-align:center; padding:26px 18px; background:var(--white); border-radius:var(--radius); border:1.5px solid var(--border); transition:all .3s; }
+[data-theme="dark"] .feat { background:var(--bg2); }
+.feat:hover { transform:translateY(-4px); box-shadow:var(--shadow-sm); border-color:var(--rose-light); }
+.feat-icon { width:54px; height:54px; background:var(--blush); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.15rem; margin:0 auto 14px; color:var(--rose); }
+.feat h4 { font-weight:600; font-size:.88rem; margin-bottom:5px; line-height:1.25; word-wrap:break-word; }
+.feat p { font-size:.78rem; color:var(--text-soft); line-height:1.45; word-wrap:break-word; }
+
+/* =========================================
+   26. ФУТЕР (FOOTER)
+   Сайттын эң ылдыйкы бөлүгү, шилтемелер жана соц. тармактар
+   ========================================= */
+.footer { background:var(--text); color:rgba(255,255,255,.7); padding:45px 20px 0; }
+[data-theme="dark"] .footer { background:#0D0805; }
+.footer-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:32px; padding-bottom:32px; }
+.footer-brand .logo { color:#fff; margin-bottom:14px; }
+.footer-brand .logo-text { color:#fff; }
+.footer-brand p { font-size:.82rem; line-height:1.65; margin-bottom:18px; word-wrap:break-word; }
+.f-social { display:flex; gap:10px; }
+.f-social a { width:36px; height:36px; background:rgba(255,255,255,.08); border-radius:50%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.7); text-decoration:none; transition:all .25s; }
+.f-social a:hover { background:var(--rose); color:#fff; transform:translateY(-3px); }
+.footer-col h4 { font-size:.88rem; color:#fff; font-weight:600; margin-bottom:16px; padding-bottom:10px; position:relative; line-height:1.25; }
+.footer-col h4::after { content:''; position:absolute; bottom:0; left:0; width:24px; height:1.5px; background:var(--rose); }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.footer-col ul li a { color:rgba(255,255,255,.65); text-decoration:none; font-size:.82rem; transition:all .2s; cursor:pointer; line-height:1.45; word-wrap:break-word; }
+.footer-col ul li a:hover { color:var(--rose-light); padding-left:4px; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding:18px 0; display:flex; justify-content:space-between; align-items:center; font-size:.78rem; flex-wrap:wrap; gap:12px; }
+.f-pays { display:flex; gap:12px; opacity:.4; font-size:1.25rem; }
+
+/* =========================================
+   27. БИЛДИРҮҮЛӨР (TOAST NOTIFICATIONS)
+   "Товар добавлен" же "Ошибка" деген калкып чыгуучу билдирүүлөр
+   ========================================= */
+.toast-container { position:fixed; top:110px; right:18px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:320px; }
+.toast { background:var(--white); border-radius:12px; padding:14px 18px; box-shadow:var(--shadow); display:flex; align-items:center; gap:10px; animation:toastIn .3s ease; min-width:260px; border-left:3px solid var(--rose); line-height:1.35; }
+[data-theme="dark"] .toast { background:var(--bg2); }
+.toast.success { border-left-color:#4CAF7D; }
+.toast.err { border-left-color:#E85555; }
+.toast i { font-size:.95rem; color:var(--rose); flex-shrink:0; }
+.toast.success i { color:#4CAF7D; }
+.toast.err i { color:#E85555; }
+.toast span { flex:1; font-size:.82rem; word-wrap:break-word; }
+.toast-x { background:none; border:none; cursor:pointer; color:var(--text-soft); font-size:.88rem; flex-shrink:0; }
+
+/* =========================================
+   28. МОДАЛДЫК ТЕРЕЗЕ (MODAL)
+   "Заказ оформлен!" деген ийгиликтүү бүткөн терезе
+   ========================================= */
+.modal-wrap { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:5000; align-items:center; justify-content:center; padding:20px; }
+.modal-wrap.open { display:flex; }
+.modal { background:var(--white); border-radius:var(--radius); padding:42px 34px; text-align:center; max-width:420px; width:100%; animation:fadeUp .4s ease; }
+[data-theme="dark"] .modal { background:var(--bg2); }
+.modal-icon { width:74px; height:74px; background:#E8F8F0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.9rem; color:#4CAF7D; margin:0 auto 18px; }
+.modal h2 { font-family:var(--heading); font-size:1.65rem; margin-bottom:10px; line-height:1.25; word-wrap:break-word; }
+.modal p { color:var(--text-soft); margin-bottom:22px; font-size:.88rem; line-height:1.55; word-wrap:break-word; }
+
+/* =========================================
+   29. АДМИН ПАНЕЛЬ (ADMIN PANEL)
+   Админ үчүн товар кошуу, заказдарды көрүү бөлүмү
+   ========================================= */
+.admin-panel { padding:32px 20px; max-width:1200px; margin:0 auto; }
+.admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; padding-bottom:18px; border-bottom:2px solid var(--border); flex-wrap:wrap; gap:14px; }
+.admin-header h1 { font-family:var(--heading); font-size:1.9rem; word-wrap:break-word; }
+.admin-tabs { display:flex; gap:10px; margin-bottom:26px; position:relative; flex-wrap:wrap; }
+.admin-tab { padding:9px 18px; background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius-sm); cursor:pointer; transition:all .2s; font-weight:500; display:flex; align-items:center; gap:8px; font-size:.88rem; }
+[data-theme="dark"] .admin-tab { background:var(--bg2); }
+.admin-tab.active { background:var(--rose); color:#fff; border-color:var(--rose); }
+.admin-tab-close { background:none; border:none; color:inherit; font-size:.82rem; cursor:pointer; opacity:.7; transition:opacity .2s; padding:2px 6px; border-radius:4px; }
+.admin-tab-close:hover { opacity:1; background:rgba(0,0,0,.1); }
+.admin-content { background:var(--white); border-radius:var(--radius); padding:30px; border:1.5px solid var(--border); }
+[data-theme="dark"] .admin-content { background:var(--bg2); }
+.admin-section { display:none; }
+.admin-section.active { display:block; }
+.admin-table { width:100%; border-collapse:collapse; margin-top:18px; font-size:.88rem; }
+.admin-table th, .admin-table td { padding:12px; text-align:left; border-bottom:1px solid var(--border); word-wrap:break-word; }
+.admin-table th { background:var(--bg2); font-weight:600; }
+[data-theme="dark"] .admin-table th { background:var(--sand); }
+.admin-table tr:hover { background:var(--blush); }
+[data-theme="dark"] .admin-table tr:hover { background:#2A1A12; }
+.admin-form { display:grid; gap:16px; }
+.admin-form input, .admin-form textarea, .admin-form select { padding:11px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--body); font-size:.88rem; background:var(--bg); }
+[data-theme="dark"] .admin-form input, [data-theme="dark"] .admin-form textarea, [data-theme="dark"] .admin-form select { background:var(--sand); }
+
+/* Админге кирүү терезеси */
+.admin-auth { position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
+.admin-auth-card { background:var(--white); border-radius:var(--radius); padding:34px 30px; max-width:420px; width:100%; text-align:center; box-shadow:var(--shadow-lg); position:relative; }
+[data-theme="dark"] .admin-auth-card { background:var(--bg2); }
+.admin-auth h2 { font-family:var(--heading); font-size:1.65rem; margin-bottom:22px; color:var(--rose); line-height:1.25; word-wrap:break-word; }
+.admin-auth input { width:100%; padding:13px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:1rem; margin-bottom:16px; background:var(--bg); color:var(--text); }
+[data-theme="dark"] .admin-auth input { background:var(--sand); }
+.admin-auth .btn { width:100%; padding:13px; font-size:1rem; margin-top:8px; }
+.admin-auth-toggle { margin-top:16px; font-size:.82rem; color:var(--text-soft); line-height:1.45; }
+.admin-auth-toggle a { color:var(--rose); cursor:pointer; text-decoration:none; }
+.admin-auth-close { position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.15rem; cursor:pointer; color:var(--text-soft); transition:color .2s; }
+.admin-auth-close:hover { color:var(--rose); }
+.admin-auth .security-note { font-size:.72rem; color:var(--text-soft); margin:12px 0; padding:10px; background:var(--blush); border-radius:8px; text-align:left; line-height:1.45; word-wrap:break-word; }
+[data-theme="dark"] .admin-auth .security-note { background:#2A1A12; }
+
+/* =========================================
+   30. КОШУМЧА ЭЛЕМЕНТТЕР (MISC UTILITIES)
+   Сүрөт жүктөө, дарек шилтемеси, таймер ж.б.
+   ========================================= */
+.address-link { display:inline-flex; align-items:center; gap:6px; color:var(--rose); text-decoration:none; font-weight:500; font-size:.85rem; transition:color .2s; margin-top:8px; white-space:nowrap; flex-wrap:nowrap; }
+.address-link:hover { color:var(--rose-dark); }
+.address-link i { font-size:.9rem; }
+.filter-toggle-btn { display:none; background:var(--white); border:1.5px solid var(--rose); color:var(--rose); padding:8px 16px; border-radius:50px; font-family:var(--body); font-size:.85rem; font-weight:600; cursor:pointer; align-items:center; gap:6px; transition:all .25s; }
+.filter-toggle-btn:hover { background:var(--rose); color:#fff; }
+[data-theme="dark"] .filter-toggle-btn { background:var(--bg2); }
+
+/* Сүрөт жүктөө формасы */
+.img-upload-wrap { display:flex; flex-direction:column; gap:12px; }
+.img-upload-tabs { display:flex; gap:8px; }
+.img-tab { flex:1; padding:10px; border:1.5px solid var(--border); background:var(--bg); border-radius:var(--radius-sm); cursor:pointer; font-family:var(--body); font-size:.85rem; font-weight:500; color:var(--text-mid); transition:all .25s; display:flex; align-items:center; justify-content:center; gap:6px; }
+.img-tab.active { background:var(--rose); color:#fff; border-color:var(--rose); }
+.img-tab:hover:not(.active) { border-color:var(--rose); color:var(--rose); }
+.file-upload-area { border:2px dashed var(--border); border-radius:var(--radius-sm); padding:30px 20px; text-align:center; cursor:pointer; transition:all .3s var(--ease); background:var(--bg); position:relative; overflow:hidden; }
+.file-upload-area:hover { border-color:var(--rose); background:var(--blush); transform:translateY(-2px); }
+.file-upload-area.dragover { border-color:var(--rose); background:var(--blush); transform:scale(1.02); }
+.file-upload-area i { font-size:2rem; color:var(--rose); margin-bottom:10px; display:block; transition:transform .3s; }
+.file-upload-area:hover i { transform:translateY(-4px) scale(1.1); }
+.file-upload-area .upload-text { font-size:.88rem; color:var(--text-mid); margin-bottom:4px; font-weight:500; }
+.file-upload-area .upload-hint { font-size:.75rem; color:var(--text-soft); }
+.file-upload-area input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.img-preview { width:100%; max-height:200px; border-radius:var(--radius-sm); overflow:hidden; display:none; position:relative; animation:successPop .5s var(--ease); }
+.img-preview.active { display:block; }
+.img-preview img { width:100%; height:200px; object-fit:cover; border-radius:var(--radius-sm); }
+.img-preview .remove-img { position:absolute; top:8px; right:8px; width:32px; height:32px; background:rgba(232,85,85,.9); color:#fff; border:none; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:.9rem; transition:all .2s; }
+.img-preview .remove-img:hover { background:#E85555; transform:scale(1.1) rotate(90deg); }
+.upload-progress { height:4px; background:var(--border); border-radius:50px; overflow:hidden; display:none; }
+.upload-progress.active { display:block; }
+.upload-progress::after { content:''; display:block; height:100%; width:40%; background:linear-gradient(90deg,var(--rose),var(--rose-light),var(--rose)); background-size:200% 100%; animation:shimmerLoad 1.5s linear infinite; border-radius:50px; }
+
+/* Арзандатуу таймери жана бейдж орду */
+.p-badge-wrap { position: absolute; top: 12px; left: 12px; z-index: 10; display: flex; flex-direction: column-reverse; gap: 4px; }
+.p-badge-wrap .p-badge { position: relative; top: auto; left: auto; z-index: 10; }
+.sale-timer-live { background: #fff; border-radius: 4px; padding: 2px 6px; font-size: .58rem; font-weight: 700; color: #E85555; display: inline-block; box-shadow: 0 2px 6px rgba(0,0,0,0.1); z-index: 11; position: relative; margin: 0; }
+
+/* =========================================
+   31. АДАПТИВДҮҮЛҮК (MEDIA QUERIES)
+   Планшет жана телефон экрандарына ылайыкташтыруу
+   ========================================= */
+@media(max-width:1100px){
+  .catalog-layout{grid-template-columns:1fr}
+  .filters-panel{position:static}
+  .detail-grid{grid-template-columns:1fr;gap:28px}
+  .gallery{position:static}
+  .cart-layout{grid-template-columns:1fr}
+  .cart-summary{position:static}
+  .checkout-layout{grid-template-columns:1fr}
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:35px}
+  .hero p,.hero-btns,.hero-stats{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-visual{display:block;order:-1}
+  .hero-img-wrap{height:340px;margin:0 auto;max-width:420px}
+  .feats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .promo-card{grid-template-columns:1fr;padding:35px 22px}
+  .promo-img{display:block;margin-top:25px}
+  .promo-img img{max-width:300px}
+}
+@media(max-width:768px){
+  .header-main{padding:0 14px}
+  .nav-links{display:none}
+  .header-search-bar{display:none}
+  .hamburger{display:block}
+  .hero,.section,.catalog-wrap,.detail-wrap,.cart-wrap,.checkout-wrap,.promo-wrap,.features-wrap,.info-page,.admin-panel{padding-left:14px;padding-right:14px}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .cats-grid{grid-template-columns:repeat(3,1fr)}
+  .feats-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .footer{padding:35px 14px 0}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+  .promo-card{padding:28px 18px}
+  .form-row{grid-template-columns:1fr}
+  .d-actions{flex-direction:column}
+  .hero h1{font-size:2rem}
+  .payment-methods{flex-direction:column}
+  .hero-img-wrap{height:300px}
+  .hero-float-card{position:relative;bottom:auto;left:auto;margin:18px auto 0;max-width:100%}
+  .nav-actions{gap:5px}
+  .nav-btn{width:36px;height:36px;font-size:0.95rem}
+  .lang-toggle{width:36px;height:36px;font-size:.8rem}
+  .logo-text{font-size:1.5rem}
+  .section-title{font-size:2rem}
+  .brands-grid{grid-template-columns:repeat(3,1fr)}
+  .info-grid{grid-template-columns:1fr}
+  .admin-tabs{flex-direction:column;align-items:flex-start}
+  .admin-tab{width:100%;justify-content:space-between}
+  .mob-panel{width:300px}
+  .mob-links a{font-size:1rem;padding:14px 16px}
+  .hero-badge{font-size:.75rem;padding:5px 12px}
+  .page{padding-top:110px}
+  .catalog-layout{grid-template-columns:1fr}
+  .filters-panel{display:none}
+  .filter-toggle-btn{display:inline-flex}
+}
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr}
+  .cats-grid{grid-template-columns:repeat(2,1fr)}
+  .cart-item{flex-direction:column;align-items:center;text-align:center}
+  .ci-foot{justify-content:center}
+  .hero-img-wrap{height:260px}
+  .hero h1{font-size:1.8rem}
+  .hero p{font-size:.95rem}
+  .section-title{font-size:1.8rem}
+  .brands-grid{grid-template-columns:repeat(2,1fr)}
+  .feats-grid{grid-template-columns:1fr}
+  .promo-card{grid-template-columns:1fr;text-align:center}
+  .promo-text h2{font-size:1.6rem}
+  .detail-grid{gap:22px}
+  .main-img{height:340px}
+  .d-name{font-size:1.8rem}
+  .d-price{flex-direction:column;align-items:flex-start;gap:6px}
+  .d-actions{flex-direction:column}
+  .tabs .tab-nav{flex-wrap:wrap}
+  .tab-btn{padding:9px 16px;font-size:.82rem}
+  .checkout-form{padding:26px 22px}
+  .payment-method{min-width:100%}
+  .hero-stats{gap:20px}
+  .stat-num{font-size:1.5rem}
+}
+
+/* =========================================
+   32. КЫРГЫЗ ТИЛИ ҮЧҮН АДАПТАЦИЯ (KYRGYZ LANGUAGE FIXES)
+   Кыргызча сөздөр узун болгондуктан, алардын сынып кетпеши үчүн
+   ========================================= */
+body[data-lang="kg"] .hero h1,
+body[data-lang="kg"] .section-title,
+body[data-lang="kg"] .p-name,
+body[data-lang="kg"] .ci-name,
+body[data-lang="kg"] .d-name {
+  word-break: break-word;
+  hyphens: auto;
+}
+body[data-lang="kg"] .btn {
+  white-space: normal;
+  line-height: 1.35;
+}
+body[data-lang="kg"] .hero-stats { gap: 18px; }
+body[data-lang="kg"] .stat-num { font-size: 1.5rem; }
+body[data-lang="kg"] .stat-lbl { font-size: .7rem; }
+</style>
+</head>
+<body>
+<div class="preloader" id="preloader">
+<div class="preloader-flower">🌸</div>
+<div class="preloader-text">Nuskay Beauty</div>
+<div class="preloader-bar"></div>
+</div>
+<div class="admin-auth" id="adminAuth" style="display:none">
+<div class="admin-auth-card">
+<button class="admin-auth-close" onclick="closeAdminAuth()"><i class="fas fa-times"></i></button>
+<h2 id="authTitle"><i class="fas fa-lock"></i> <span data-t="admin_login">Админ кирүү</span></h2>
+<div id="loginForm">
+<input type="text" id="loginUser" placeholder="Логин" data-t-placeholder="login">
+<input type="password" id="loginPass" placeholder="Пароль" data-t-placeholder="password" onkeypress="if(event.key==='Enter')checkLogin()">
+<button class="btn btn-primary" onclick="checkLogin()" data-t="login_btn">Кирүү</button>
+<p class="admin-auth-toggle">
+<span data-t="forgot_password">Паролду унуттуңузбу?</span> <a onclick="toggleAuth('recovery')" data-t="recover_link">Калыбына келтирүү</a><br>
+<span data-t="no_account">Аккаунт жокпу?</span> <a onclick="toggleAuth('register')" data-t="register_link">Катталуу</a>
+</p>
+</div>
+<div id="registerForm" style="display:none">
+<input type="text" id="regLogin" placeholder="Логин (мин. 4 символ)" minlength="4" data-t-placeholder="login_min4">
+<input type="password" id="regPass" placeholder="Пароль (мин. 8 символ, сандар+тамгалар)" minlength="8" data-t-placeholder="password_secure">
+<input type="password" id="regPassConfirm" placeholder="Парольду кайталаңыз" minlength="8" data-t-placeholder="password_confirm">
+<input type="tel" id="regPhone" placeholder="Телефон (+996...)" pattern="^\+996\d{9}$" data-t-placeholder="phone">
+<input type="email" id="regEmail" placeholder="Email (опционально)" data-t-placeholder="email_optional">
+<input type="text" id="regGoogle" placeholder="Google аккаунт (опционально)" data-t-placeholder="google_optional">
+<button class="btn btn-primary" onclick="doRegister()" data-t="register_btn">Катталуу</button>
+<p class="admin-auth-toggle"><span data-t="has_account">Аккаунт барбы?</span> <a onclick="toggleAuth('login')" data-t="login_link">Кирүү</a></p>
+<div class="security-note">
+<i class="fas fa-shield-alt"></i> <strong data-t="security_note">Коопсуздук:</strong> <span data-t="security_desc">Бир гана админ каттала алат. Пароль 8+ символ, сандар жана тамгалар менен болушу керек.</span>
+</div>
+</div>
+<div id="recoveryForm" style="display:none">
+<p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:16px;text-align:left">
+<i class="fas fa-info-circle"></i> Катталган email же телефон номериңизди киргизиңиз
+</p>
+<input type="email" id="recoveryEmail" placeholder="Email" data-t-placeholder="email">
+<input type="tel" id="recoveryPhone" placeholder="Телефон (+996...)" data-t-placeholder="phone">
+<button class="btn btn-primary" onclick="recoverAccount()" data-t="recover_btn">Калыбына келтирүү</button>
+<p class="admin-auth-toggle">
+<a onclick="toggleAuth('login')" data-t="back_to_login">Кирүүгө кайтуу</a>
+</p>
+</div>
+<p id="authHint" style="margin-top:16px;font-size:.8rem;color:var(--text-soft)"></p>
+</div>
+</div>
+<header class="header" id="header">
+<div class="header-top">
+<i class="fas fa-truck"></i> <span data-t="free_delivery">Бесплатная доставка при заказе от 3000 сом</span> · <a href="https://wa.me/996555680314" target="_blank">📞 0555 680 314</a>
+</div>
+<div class="header-main">
+<div class="nav">
+<a class="logo" onclick="nav('home')" style="cursor:pointer">
+<div class="logo-mark">🌸</div>
+<span class="logo-text">Nuskay <span>Beauty</span></span>
+</a>
+<ul class="nav-links">
+<li><a onclick="nav('home')" data-p="home" class="active" data-t="nav_home">Главная</a></li>
+<li><a onclick="nav('catalog')" data-p="catalog" data-t="nav_catalog">Каталог</a></li>
+<li><a onclick="nav('brands')" data-p="brands" data-t="nav_brands">Бренды</a></li>
+<li><a onclick="nav('about')" data-p="about" data-t="nav_about">О магазине</a></li>
+<li><a onclick="nav('products-info')" data-p="products-info" data-t="nav_products">О продукции</a></li>
+<li><a onclick="nav('partner')" data-p="partner" data-t="nav_partner">Сотрудничество</a></li>
+<li><a onclick="nav('delivery')" data-p="delivery" data-t="nav_delivery">Доставка</a></li>
+<li><a onclick="nav('contacts')" data-p="contacts" data-t="nav_contacts">Контакты</a></li>
+<li><a href="https://2gis.kg/bishkek/geo/70030076150272489/72.800309,40.519517" target="_blank" rel="noopener noreferrer" style="color:var(--rose);font-weight:600"><i class="fas fa-map-marker-alt"></i> <span data-t="nav_address">Адрес</span></a></li>
+<li><a onclick="openAdmin()" data-p="admin" style="color:var(--rose);font-weight:600;cursor:pointer" data-t="nav_admin"><i class="fas fa-lock"></i> Админ</a></li>
+</ul>
+<div class="nav-actions">
+<button class="lang-toggle" onclick="toggleLanguage()" id="langBtn" title="Тилди өзгөртүү">РУ</button>
+<button class="nav-btn" onclick="toggleTheme()" id="themeBtn" title="Сменить тему"><i class="fas fa-moon"></i></button>
+<button class="nav-btn" onclick="nav('wishlist')" title="Избранное">
+<i class="far fa-heart"></i>
+<span class="badge" id="wishBadge" style="display:none">0</span>
+</button>
+<button class="nav-btn" onclick="nav('cart')" title="Корзина">
+<i class="fas fa-shopping-bag"></i>
+<span class="badge" id="cartBadge">0</span>
+</button>
+<button class="hamburger" onclick="openMob()" aria-label="Меню"><i class="fas fa-bars"></i></button>
+</div>
+</div>
+<div class="header-search-bar">
+<div class="search-wrap">
+<i class="fas fa-search search-icon"></i>
+<input class="search-input" type="text" placeholder="Поиск..." id="searchIn" oninput="doSearch(this.value)" data-t-placeholder="search">
+</div>
+</div>
+</div>
+</header>
+<div class="mob-overlay" id="mobOverlay" onclick="closeMob(event)">
+<div class="mob-panel">
+<button class="mob-close" onclick="closeMobBtn()"><i class="fas fa-times"></i></button>
+<ul class="mob-links">
+<li><a onclick="nav('home');closeMobBtn()" data-t="nav_home">🏠 Главная</a></li>
+<li><a onclick="nav('catalog');closeMobBtn()" data-t="nav_catalog">📦 Каталог</a></li>
+<li><a onclick="nav('brands');closeMobBtn()" data-t="nav_brands">✨ Бренды</a></li>
+<li><a onclick="nav('about');closeMobBtn()" data-t="nav_about">🏪 О магазине</a></li>
+<li><a onclick="nav('products-info');closeMobBtn()" data-t="nav_products">💄 О продукции</a></li>
+<li><a onclick="nav('partner');closeMobBtn()" data-t="nav_partner">🤝 Сотрудничество</a></li>
+<li><a onclick="nav('delivery');closeMobBtn()" data-t="nav_delivery">🚚 Доставка</a></li>
+<li><a onclick="nav('contacts');closeMobBtn()" data-t="nav_contacts">📞 Контакты</a></li>
+<li><a href="https://2gis.kg/bishkek/geo/70030076150272489/72.800309,40.519517" target="_blank" style="color:var(--rose)"><i class="fas fa-map-marker-alt"></i> <span data-t="nav_address">Адрес (2GIS)</span></a></li>
+<li><a onclick="openAdmin();closeMobBtn()" data-t="nav_admin">🔐 Админ панель</a></li>
+<li><a onclick="nav('wishlist');closeMobBtn()" data-t="nav_wishlist">❤️ Избранное</a></li>
+<li><a onclick="nav('cart');closeMobBtn()" data-t="nav_cart">🛒 Корзина</a></li>
+</ul>
+<div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+<div class="search-wrap">
+<i class="fas fa-search search-icon"></i>
+<input class="search-input" type="text" placeholder="Поиск..." oninput="doSearch(this.value)" data-t-placeholder="search" style="width:100%">
+</div>
+</div>
+</div>
+</div>
+<div class="mob-filter-overlay" id="mobFilterOverlay" onclick="closeMobFilter(event)">
+<div class="mob-filter-panel" onclick="event.stopPropagation()">
+<div class="mob-filter-header">
+<h3><i class="fas fa-filter"></i> <span data-t="filter_title">Фильтры</span></h3>
+<button class="mob-filter-close" onclick="closeMobFilterBtn()"><i class="fas fa-times"></i></button>
+</div>
+<div id="mobFilterContent"></div>
+<div class="mob-filter-actions">
+<button class="btn btn-ghost btn-full btn-sm" onclick="resetFilters();closeMobFilterBtn()" data-t="btn_reset">Сбросить</button>
+<button class="btn btn-primary btn-full" onclick="applyFilters();closeMobFilterBtn()"><i class="fas fa-check"></i> <span data-t="btn_apply">Применить</span></button>
+</div>
+</div>
+</div>
+<main class="page active" id="page-home">
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-orb1"></div>
+<div class="hero-orb2"></div>
+<div class="hero-line"></div>
+<div class="hero-inner">
+<div>
+<div class="hero-badge fade-up"><span></span> <span data-t="hero_badge">Оригинальная косметика в Оше</span></div>
+<h1 class="fade-up fade-up-d1"><span data-t="hero_title">Откройте вашу</span> <em data-t="hero_em">естественную красоту</em></h1>
+<p class="fade-up fade-up-d2" data-t="hero_desc">Премиальная корейская и европейская косметика. Натуральные ингредиенты, видимый результат, быстрая доставка по всему Кыргызстану.</p>
+<div class="hero-btns fade-up fade-up-d3">
+<button class="btn btn-primary" onclick="nav('catalog')"><i class="fas fa-shopping-bag"></i> <span data-t="btn_catalog">В каталог</span></button>
+<a class="btn btn-whatsapp" href="https://wa.me/996555680314" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+<div class="hero-stats fade-up fade-up-d4">
+<div><span class="stat-num">500+</span><span class="stat-lbl" data-t="stat_products">Товаров</span></div>
+<div><span class="stat-num">50+</span><span class="stat-lbl" data-t="stat_brands">Брендов</span></div>
+<div><span class="stat-num">10K+</span><span class="stat-lbl" data-t="stat_clients">Клиентов</span></div>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-img-wrap">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700&h=700&fit=crop" alt="Beauty">
+</div>
+<div class="hero-float-card">
+<i class="fas fa-star"></i>
+<div><strong data-t="bestseller">Бестселлер</strong><span>COSRX Hyaluronic Cream</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="section-head fade-up">
+<div class="section-tag" data-t="section_categories">Категории</div>
+<h2 class="section-title" data-t="categories_title">Всё для вашей красоты</h2>
+<p class="section-sub" data-t="categories_sub">Найдите идеальный уход для себя</p>
+</div>
+<div class="cats-grid">
+<div class="cat-card fade-up" onclick="nav('catalog',{cat:'face'})"><div class="cat-img"><img src="https://japan-shampoo.com.ua/blog/wp-content/uploads/2023/07/kosmetycheskye-masky.jpg" alt=""></div><h3 data-t="cat_face">Для лица</h3><p></p></div>
+<div class="cat-card fade-up fade-up-d1" onclick="nav('catalog',{cat:'hair'})"><div class="cat-img"><img src="https://skin.ru/next/storage/articles/64283/conversions/KaBR9pz6LYwgN7fAdZ2eJIWHFLPxm0ghiTGtdsCU-preview_3_2.jpg" alt=""></div><h3 data-t="cat_hair">Для волос</h3><p></p></div>
+<div class="cat-card fade-up fade-up-d2" onclick="nav('catalog',{cat:'body'})"><div class="cat-img"><img src="https://hollyshop.ru/upload/iblock/f1c/ss59s6835uytvydqxi8ao09ejdzz21g0/a9d6954865412abba80e3cc1b24fc989-1-_1_.jpg" alt=""></div><h3 data-t="cat_body">Для тела</h3><p></p></div>
+<div class="cat-card fade-up fade-up-d3" onclick="nav('catalog',{cat:'men'})"><div class="cat-img"><img src="https://www.skinlazermed.ru/wp-content/uploads/2024/06/15-aprelyal-600x900.jpg" alt=""></div><h3 data-t="cat_men">Для мужчин</h3><p></p></div>
+<div class="cat-card fade-up fade-up-d4" onclick="nav('catalog',{cat:'makeup'})"><div class="cat-img"><img src="https://ezebra.com.ua/data/include/img/news/1621504711.jpg" alt=""></div><h3 data-t="cat_makeup">Макияж</h3><p></p></div>
+<div class="cat-card fade-up" onclick="nav('catalog',{cat:'gifts'})"><div class="cat-img"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=200&h=200&fit=crop" alt=""></div><h3 data-t="cat_gifts">Подарки</h3><p></p></div>
+</div>
+</div>
+</section>
+<section class="section" style="background:var(--bg2);padding-top:45px;padding-bottom:45px">
+<div class="container">
+<div class="section-head">
+<div class="section-tag" data-t="section_hits">Хиты продаж</div>
+<h2 class="section-title" data-t="popular_title">Популярные товары</h2>
+<p class="section-sub" data-t="popular_sub">Бестселлеры, которые полюбились тысячам клиентов</p>
+</div>
+<div class="products-grid" id="popularGrid"></div>
+<div style="text-align:center;margin-top:36px">
+<button class="btn btn-outline" onclick="nav('catalog')"><span data-t="view_all">Смотреть все</span> <i class="fas fa-arrow-right"></i></button>
+</div>
+</div>
+</section>
+<div class="promo-wrap">
+<div class="container">
+<div class="promo-card">
+<div class="promo-text">
+<h2 data-t="promo_title">Скидка 20% на первый заказ! </h2>
+<div class="promo-code-badge">NUSKAY20</div>
+<p data-t="promo_desc">Используйте промокод при оформлении заказа и получите скидку на первую покупку. Ограниченное предложение!</p>
+<button class="btn" onclick="nav('catalog')"><i class="fas fa-gift"></i> <span data-t="promo_btn">Выбрать товары</span></button>
+</div>
+<div class="promo-img">
+<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500&h=400&fit=crop" alt="">
+</div>
+</div>
+</div>
+</div>
+<div class="features-wrap">
+<div class="container">
+<div class="feats-grid">
+<div class="feat"><div class="feat-icon"><i class="fas fa-truck"></i></div><h4 data-t="feat_delivery">Быстрая доставка</h4><p data-t="feat_delivery_desc">По Ошу за 1-2 дня, по КР за 3-5 дней</p></div>
+<div class="feat"><div class="feat-icon"><i class="fas fa-shield-alt"></i></div><h4 data-t="feat_original">100% оригинал</h4><p data-t="feat_original_desc">Гарантия подлинности всех товаров</p></div>
+<div class="feat"><div class="feat-icon"><i class="fas fa-undo"></i></div><h4 data-t="feat_return">Возврат 5 дней</h4><p data-t="feat_return_desc">Лёгкий возврат, если не подошёл</p></div>
+<div class="feat"><div class="feat-icon"><i class="fab fa-whatsapp"></i></div><h4 data-t="feat_support">Поддержка 24/7</h4><p><a href="https://wa.me/996555680314" style="color:var(--rose);text-decoration:none">+996 555 680 314</a></p></div>
+</div>
+</div>
+</div>
+</main>
+<main class="page" id="page-catalog">
+<div class="catalog-wrap">
+<div class="container">
+<div class="page-close-wrap">
+<h1 style="font-family:var(--heading);font-size:2rem" data-t="catalog_title">Каталог</h1>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<div class="catalog-controls">
+<span class="count-badge" id="catCount"></span>
+<button class="filter-toggle-btn" onclick="openMobFilter()"><i class="fas fa-filter"></i> <span data-t="filter_btn">Фильтры</span></button>
+<select class="sel" id="sortSel" onchange="doSort(this.value)">
+<option value="" data-t="sort_default">Сортировка</option>
+<option value="price-asc" data-t="sort_price_asc">Цена ↑</option>
+<option value="price-desc" data-t="sort_price_desc">Цена ↓</option>
+<option value="name" data-t="sort_name">По названию</option>
+<option value="rating" data-t="sort_rating">По рейтингу</option>
+</select>
+</div>
+<div class="catalog-layout" style="margin-top:20px">
+<aside class="filters-panel">
+<div class="filter-group">
+<div class="filter-label">
+<span data-t="filter_category">Категория</span>
+<button class="clear-filter-btn" onclick="clearCategoryFilter()"><i class="fas fa-times"></i></button>
+</div>
+<div class="filter-opts">
+<label class="f-opt"><input type="checkbox" name="category" value="face" onchange="applyFilters()"> <span data-t="cat_face">Для лица</span></label>
+<label class="f-opt"><input type="checkbox" name="category" value="hair" onchange="applyFilters()"> <span data-t="cat_hair">Для волос</span></label>
+<label class="f-opt"><input type="checkbox" name="category" value="body" onchange="applyFilters()"> <span data-t="cat_body">Для тела</span></label>
+<label class="f-opt"><input type="checkbox" name="category" value="men" onchange="applyFilters()"> <span data-t="cat_men">Для мужчин</span></label>
+<label class="f-opt"><input type="checkbox" name="category" value="makeup" onchange="applyFilters()"> <span data-t="cat_makeup">Макияж</span></label>
+<label class="f-opt"><input type="checkbox" name="category" value="gifts" onchange="applyFilters()"> <span data-t="cat_gifts">Подарочные наборы</span></label>
+</div>
+</div>
+<div class="filter-group">
+<div class="filter-label">
+<span data-t="filter_brand">Бренд</span>
+<button class="clear-filter-btn" onclick="clearBrandFilter()"><i class="fas fa-times"></i></button>
+</div>
+<div class="filter-opts" id="brandFilters"></div>
+</div>
+<div class="filter-group">
+<div class="filter-label" data-t="filter_price">Цена (сом)</div>
+<div class="price-inputs">
+<input type="number" placeholder="От" id="pMin" oninput="applyFilters()" data-t-placeholder="price_from">
+<span>—</span>
+<input type="number" placeholder="До" id="pMax" oninput="applyFilters()" data-t-placeholder="price_to">
+</div>
+</div>
+<button class="btn btn-primary btn-full" style="margin-top:16px" onclick="applyFilters()"><i class="fas fa-filter"></i> <span data-t="btn_apply">Применить</span></button>
+<button class="btn btn-ghost btn-full btn-sm" style="margin-top:8px" onclick="resetFilters()" data-t="btn_reset">Сбросить</button>
+</aside>
+<div><div class="products-grid" id="catGrid"></div></div>
+</div>
+</div>
+</div>
+</main>
+<main class="page" id="page-product">
+<div class="detail-wrap">
+<div class="container">
+<div class="page-close-wrap">
+<h1 style="font-family:var(--heading);font-size:2rem" data-t="product_detail">Товар</h1>
+<button class="page-close-btn" onclick="goBack()" title="Назад"><i class="fas fa-arrow-left"></i></button>
+</div>
+<div id="productDetail"></div>
+</div>
+</div>
+</main>
+<main class="page" id="page-cart">
+<div class="cart-wrap">
+<div class="container">
+<div class="page-close-wrap">
+<h1 style="font-family:var(--heading);font-size:2rem" data-t="cart_title">Корзина</h1>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<div id="cartContent"></div>
+</div>
+</div>
+</main>
+<main class="page" id="page-checkout">
+<div class="checkout-wrap">
+<div class="container">
+<div class="page-close-wrap">
+<h1 style="font-family:var(--heading);font-size:2rem" data-t="checkout_title">Оформление заказа</h1>
+<button class="page-close-btn" onclick="nav('cart')" title="Назад"><i class="fas fa-times"></i></button>
+</div>
+<div class="checkout-layout">
+<div class="checkout-form">
+<div class="form-section">
+<div class="f-section-title"><i class="fas fa-user"></i> <span data-t="contact_info">Контактная информация</span></div>
+<div class="form-row">
+<div class="form-group"><label data-t="label_name">Имя *</label><input type="text" id="coName" placeholder="Ваше имя" data-t-placeholder="your_name"></div>
+<div class="form-group"><label data-t="label_surname">Фамилия *</label><input type="text" id="coSurname" placeholder="Фамилия" data-t-placeholder="surname"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label data-t="label_phone">Телефон *</label><input type="tel" id="coPhone" placeholder="+996 555 680 314"></div>
+<div class="form-group"><label data-t="label_email">Email</label><input type="email" id="coEmail" placeholder="email@example.com"></div>
+</div>
+</div>
+<div class="form-section">
+<div class="f-section-title"><i class="fas fa-map-marker-alt"></i> <span data-t="delivery_address">Адрес доставки</span></div>
+<div class="form-group">
+<label data-t="label_city">Город *</label>
+<select id="coCity">
+<option value="" data-t="select_city">Выберите город</option>
+<option value="Ош">Ош</option>
+<option value="Бишкек">Бишкек</option>
+<option value="Джалал-Абад">Джалал-Абад</option>
+<option value="Каракол">Каракол</option>
+<option value="Нарын">Нарын</option>
+<option value="Талас">Талас</option>
+<option value="Баткен">Баткен</option>
+<option value="Другой" data-t="other">Другой</option>
+</select>
+</div>
+<div class="form-group"><label data-t="label_address">Адрес *</label><input type="text" id="coAddr" placeholder="Улица, дом, квартира" data-t-placeholder="street_house_apt"></div>
+<div class="form-group"><label data-t="label_comment">Комментарий</label><textarea id="coComment" placeholder="Дополнительная информация..." data-t-placeholder="additional_info"></textarea></div>
+</div>
+<div class="form-section">
+<div class="f-section-title"><i class="fas fa-shipping-fast"></i> <span data-t="delivery_method">Способ доставки</span></div>
+<div class="delivery-opts" id="deliveryOpts">
+<div class="delivery-option sel" onclick="pickDelivery(this,350)">
+<input type="radio" name="del" checked> <div class="d-opt-info"><h4 data-t="delivery_courier"> Курьер по Ошу</h4><p data-t="delivery_1_2_days">1-2 дня</p></div><div class="d-opt-price">350 сом</div>
+</div>
+<div class="delivery-option" onclick="pickDelivery(this,500)">
+<input type="radio" name="del"> <div class="d-opt-info"><h4 data-t="delivery_regions">📦 По регионам КР</h4><p data-t="delivery_3_5_days">3-5 дней</p></div><div class="d-opt-price">500 сом</div>
+</div>
+<div class="delivery-option" onclick="pickDelivery(this,0)">
+<input type="radio" name="del"> <div class="d-opt-info"><h4 data-t="delivery_pickup">🏪 Самовывоз</h4><p data-t="delivery_pickup_addr">г. Ош, Курманжан датка 123</p></div><div class="d-opt-price" data-t="free">Бесплатно</div>
+</div>
+</div>
+</div>
+<div class="form-section">
+<div class="f-section-title"><i class="fas fa-credit-card"></i> <span data-t="payment_method">Способ оплаты</span></div>
+<div class="payment-methods">
+<div class="payment-method sel" onclick="pickPayment(this,'online')">
+<input type="radio" name="payment" checked>
+<i class="fas fa-credit-card"></i>
+<div>
+<span data-t="payment_online">Онлайн</span>
+<small data-t="payment_online_desc">MBank, Elsom, Visa</small>
+</div>
+</div>
+<div class="payment-method" onclick="pickPayment(this,'offline')">
+<input type="radio" name="payment">
+<i class="fas fa-money-bill-wave"></i>
+<div>
+<span data-t="payment_cash">Наличные</span>
+<small data-t="payment_cash_desc">При получении</small>
+</div>
+</div>
+</div>
+</div>
+<button class="btn btn-primary btn-full" style="padding:14px;font-size:.92rem" onclick="placeOrder()"><i class="fas fa-check"></i> <span data-t="btn_confirm">Подтвердить заказ</span></button>
+</div>
+<div class="cart-summary" id="coSummary"></div>
+</div>
+</div>
+</div>
+</main>
+<main class="page" id="page-wishlist">
+<div class="catalog-wrap">
+<div class="container">
+<div class="page-close-wrap">
+<h1 style="font-family:var(--heading);font-size:2rem" data-t="wishlist_title">Избранное</h1>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<div class="products-grid" id="wishGrid"></div>
+</div>
+</div>
+</main>
+<main class="page" id="page-brands">
+<div class="info-page">
+<div class="page-close-wrap">
+<div class="section-tag" data-t="section_brands">Бренды</div>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<h1 data-t="brands_title">Наши бренды</h1>
+<p class="lead" data-t="brands_desc">Мы сотрудничаем только с проверенными производителями, чтобы вы получали исключительно оригинальную продукцию.</p>
+<div class="brands-grid" id="brandsGrid"></div>
+</div>
+</main>
+<main class="page" id="page-about">
+<div class="info-page">
+<div class="page-close-wrap">
+<div class="section-tag" data-t="section_about">О нас</div>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<h1 data-t="about_title">О магазине Nuskay Beauty</h1>
+<p class="lead" data-t="about_desc">Nuskay Beauty — ведущий магазин оригинальной косметики в Оше, основанный с любовью к красоте и заботе о каждом клиенте.</p>
+<div class="info-grid">
+<div class="info-card"><div class="info-card-icon">🌸</div><h3 data-t="about_mission">Наша миссия</h3><p data-t="about_mission_desc">Делать премиальную косметику доступной для каждой женщины в Кыргызстане</p></div>
+<div class="info-card"><div class="info-card-icon">✅</div><h3 data-t="about_original">100% оригинал</h3><p data-t="about_original_desc">Все товары имеют сертификаты подлинности от официальных дистрибьюторов</p></div>
+<div class="info-card"><div class="info-card-icon">💫</div><h3 data-t="about_expert">Экспертный выбор</h3><p data-t="about_expert_desc">Наши beauty-консультанты тщательно отбирают каждый продукт</p></div>
+<div class="info-card"><div class="info-card-icon">❤️</div><h3 data-t="about_clients">10K+ клиентов</h3><p data-t="about_clients_desc">Тысячи довольных покупательниц по всему Кыргызстану</p></div>
+</div>
+<h2 data-t="about_history">История магазина</h2>
+<p data-t="about_history_desc">Nuskay Beauty начала свой путь в 2020 году с небольшого онлайн-магазина в Instagram. За эти годы мы выросли в полноценный beauty-бутик с широчайшим ассортиментом корейской, европейской и американской косметики.</p>
+<p data-t="about_history_desc2">Сегодня мы гордимся тем, что помогаем женщинам по всему Кыргызстану открывать лучшие бренды и находить продукты, которые действительно работают.</p>
+<h2 data-t="about_why">Почему выбирают нас?</h2>
+<ul>
+<li data-t="about_why_1">Более 500 наименований оригинальной косметики</li>
+<li data-t="about_why_2">Быстрая доставка по Ошу и всему Кыргызстану</li>
+<li data-t="about_why_3">Персональные консультации по подбору косметики</li>
+<li data-t="about_why_4">Гибкая система возврата в течение 14 дней</li>
+<li data-t="about_why_5">Программа лояльности для постоянных клиентов</li>
+</ul>
+</div>
+</main>
+<main class="page" id="page-products-info">
+<div class="info-page">
+<div class="page-close-wrap">
+<div class="section-tag" data-t="section_products">О продукции</div>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<h1 data-t="products_title">Наша продукция</h1>
+<p class="lead" data-t="products_desc">Мы предлагаем только проверенные, безопасные и эффективные косметические средства от ведущих мировых производителей.</p>
+<div class="info-grid">
+<div class="info-card"><div class="info-card-icon">🇰🇷</div><h3 data-t="prod_kbeauty">K-Beauty</h3><p data-t="prod_kbeauty_desc">Лучшие корейские бренды: COSRX, Laneige, Beauty of Joseon, Skin1004</p></div>
+<div class="info-card"><div class="info-card-icon">🇫🇷</div><h3 data-t="prod_europe">Европейская</h3><p data-t="prod_europe_desc">Классика качества: La Roche-Posay, Bioderma</p></div>
+<div class="info-card"><div class="info-card-icon">🌿</div><h3 data-t="prod_natural">Натуральная</h3><p data-t="prod_natural_desc">Eco-friendly продукты с натуральными ингредиентами без вредных веществ</p></div>
+<div class="info-card"><div class="info-card-icon">💋</div><h3 data-t="prod_makeup">Декоративная</h3><p data-t="prod_makeup_desc">MAC, Urban Decay — для любого образа</p></div>
+</div>
+<h2 data-t="prod_quality">Контроль качества</h2>
+<p data-t="prod_quality_desc">Каждый товар в нашем магазине проходит строгую проверку перед поступлением в продажу. Мы работаем напрямую с официальными дистрибьюторами и никогда не продаём контрафакт.</p>
+<ul>
+<li data-t="prod_quality_1">Все товары сопровождаются сертификатами качества</li>
+<li data-t="prod_quality_2">Соответствие стандартам безопасности ЕС и РК</li>
+<li data-t="prod_quality_3">Правильное хранение при необходимых условиях</li>
+<li data-t="prod_quality_4">Проверка сроков годности перед отправкой</li>
+</ul>
+<h2 data-t="prod_lines">Популярные линейки</h2>
+<p data-t="prod_lines_desc">Уход за кожей, уход за волосами, декоративная косметика, парфюмерия, подарочные наборы — мы постоянно обновляем ассортимент и добавляем новинки по запросам наших клиентов.</p>
+<div style="margin-top:24px">
+<button class="btn btn-primary" onclick="nav('catalog')"><i class="fas fa-shopping-bag"></i> <span data-t="btn_to_catalog">Перейти в каталог</span></button>
+</div>
+</div>
+</main>
+<main class="page" id="page-partner">
+<div class="info-page">
+<div class="page-close-wrap">
+<div class="section-tag" data-t="section_partner">Сотрудничество</div>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<h1 data-t="partner_title">Сотрудничество</h1>
+<p class="lead" data-t="partner_desc">Мы открыты к взаимовыгодному партнёрству и рассмотрим любые предложения о совместной работе.</p>
+<div class="info-grid">
+<div class="info-card"><div class="info-card-icon">📸</div><h3 data-t="partner_bloggers">Блогеры</h3><p data-t="partner_bloggers_desc">Мы сотрудничаем с Instagram, TikTok и YouTube блогерами на взаимовыгодных условиях</p></div>
+<div class="info-card"><div class="info-card-icon"></div><h3 data-t="partner_salons">Салоны красоты</h3><p data-t="partner_salons_desc">Оптовые поставки профессиональной косметики для салонов и студий</p></div>
+<div class="info-card"><div class="info-card-icon">🤝</div><h3 data-t="partner_resellers">Реселлеры</h3><p data-t="partner_resellers_desc">Партнёрская программа для перепродажи с выгодными условиями закупки</p></div>
+<div class="info-card"><div class="info-card-icon">🎪</div><h3 data-t="partner_events">Мероприятия</h3><p data-t="partner_events_desc">Участие в beauty-выставках, ярмарках и других тематических событиях</p></div>
+</div>
+<h2 data-t="partner_how">Как стать партнёром?</h2>
+<p data-t="partner_how_desc">Для начала сотрудничества свяжитесь с нами любым удобным способом. Мы рассмотрим ваше предложение и ответим в течение 24 часов.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px">
+<a class="btn btn-whatsapp" href="https://wa.me/996555680314?text=Здравствуйте! Хочу обсудить сотрудничество с Nuskay Beauty." target="_blank"><i class="fab fa-whatsapp"></i> <span data-t="btn_whatsapp">Написать в WhatsApp</span></a>
+<a class="btn btn-outline" href="https://www.instagram.com/s__ydykova" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+</div>
+</div>
+</main>
+<main class="page" id="page-delivery">
+<div class="info-page">
+<div class="page-close-wrap">
+<div class="section-tag" data-t="section_delivery">Доставка и оплата</div>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<h1 data-t="delivery_title">Доставка и оплата</h1>
+<p class="lead" data-t="delivery_desc">Мы стараемся доставить ваш заказ как можно быстрее и удобнее. Выберите подходящий для вас вариант.</p>
+<div class="info-grid">
+<div class="info-card"><div class="info-card-icon"></div><h3 data-t="delivery_courier">Курьер по Ошу</h3><p data-t="delivery_courier_price">350 сом · 1-2 рабочих дня</p></div>
+<div class="info-card"><div class="info-card-icon">📦</div><h3 data-t="delivery_regions">По регионам КР</h3><p data-t="delivery_regions_price">500 сом · 3-5 рабочих дней</p></div>
+<div class="info-card"><div class="info-card-icon">🏪</div><h3 data-t="delivery_pickup">Самовывоз</h3><p data-t="delivery_pickup_free">Бесплатно · г. Ош, Курманжан датка 123</p></div>
+<div class="info-card"><div class="info-card-icon">🎁</div><h3 data-t="delivery_free">Бесплатная доставка</h3><p data-t="delivery_free_desc">При заказе от 3000 сом по Ошу</p></div>
+</div>
+<h2 data-t="delivery_payment">Способы оплаты</h2>
+<ul>
+<li data-t="payment_opt1">Наличными курьеру при получении</li>
+<li data-t="payment_opt2">Перевод на Elsom / MBank / O!Деньги</li>
+<li data-t="payment_opt3">Банковская карта (Visa/Mastercard)</li>
+<li data-t="payment_opt4">Перевод через Momo</li>
+</ul>
+<h2 data-t="delivery_terms">Условия доставки</h2>
+<p data-t="delivery_terms_desc">Заказы, оформленные до 14:00, отправляются в тот же день. Заказы после 14:00 — на следующий рабочий день. После отправки вы получите уведомление в WhatsApp с информацией об отслеживании.</p>
+<div style="margin-top:24px">
+<button class="btn btn-primary" onclick="nav('catalog')"><i class="fas fa-shopping-bag"></i> <span data-t="btn_start_shopping">Начать покупки</span></button>
+</div>
+</div>
+</main>
+<main class="page" id="page-contacts">
+<div class="info-page">
+<div class="page-close-wrap">
+<div class="section-tag" data-t="section_contacts">Контакты</div>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+<h1 data-t="contacts_title">Свяжитесь с нами</h1>
+<p class="lead" data-t="contacts_desc">Мы всегда рады помочь! Выберите удобный способ связи.</p>
+<div class="info-grid">
+<div class="info-card"><div class="info-card-icon">📱</div><h3 data-t="contact_whatsapp">WhatsApp</h3><p><a href="https://wa.me/996555680314" style="color:var(--rose)">+996 555 680 314</a></p></div>
+<div class="info-card"><div class="info-card-icon"></div><h3 data-t="contact_instagram">Instagram</h3><p><a href="https://www.instagram.com/s__ydykova" target="_blank" style="color:var(--rose)">@s__ydykova</a></p></div>
+<div class="info-card"><div class="info-card-icon">📍</div><h3 data-t="contact_address">Адрес</h3><p><a href="https://2gis.kg/bishkek/geo/70030076150272489/72.800309,40.519517" target="_blank" rel="noopener noreferrer" class="address-link" onclick="event.stopPropagation()"><i class="fas fa-map-marker-alt"></i> <span>Курманжан датка көчөсү, 123</span></a></p></div>
+<div class="info-card"><div class="info-card-icon"></div><h3 data-t="contact_hours">Часы работы</h3><p data-t="contact_hours_val">Пн–Вс: 09:00 – 21:00</p></div>
+</div>
+<h2 data-t="contacts_write">Написать нам</h2>
+<p data-t="contacts_write_desc">Для быстрого ответа напишите нам в WhatsApp. Мы отвечаем в течение нескольких минут!</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px">
+<a class="btn btn-whatsapp" href="https://wa.me/996555680314" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+<a class="btn btn-outline" href="https://www.instagram.com/s__ydykova" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+</div>
+<div style="margin-top:40px;background:var(--white);border-radius:var(--radius);padding:30px;border:1.5px solid var(--border);text-align:center">
+<div style="font-size:3rem;margin-bottom:12px">📍</div>
+<h2 style="font-family:var(--heading);font-size:1.5rem;margin-bottom:10px">Наш адрес</h2>
+<p style="font-size:1.1rem;font-weight:600;margin-bottom:16px;color:var(--text)">Курманжан датка көчөсү, 123</p>
+<p style="color:var(--text-soft);margin-bottom:20px;font-size:.9rem">г. Ош, Кыргызстан</p>
+<a href="https://2gis.kg/bishkek/geo/70030076150272489/72.800309,40.519517" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:.95rem">
+<i class="fas fa-map-marked-alt"></i> Открыть на карте 2GIS
+</a>
+</div>
+</div>
+</main>
+<main class="page" id="page-admin">
+<div class="admin-panel">
+<div class="page-close-wrap">
+<h1><i class="fas fa-lock"></i> <span data-t="admin_panel">Админ панель</span></h1>
+<div style="display:flex;gap:8px;align-items:center">
+<button class="btn btn-outline btn-sm" onclick="logoutAdmin()" style="font-size:.78rem;padding:7px 14px"><i class="fas fa-sign-out-alt"></i> ВЫЙТИ</button>
+<button class="page-close-btn" onclick="nav('home')" title="Закрыть"><i class="fas fa-times"></i></button>
+</div>
+</div>
+<div class="admin-tabs">
+<div class="admin-tab active" onclick="switchAdminTab('products')">📦 <span data-t="admin_products">Товары</span> <button class="admin-tab-close" onclick="closeTab(event,'products')"><i class="fas fa-times"></i></button></div>
+<div class="admin-tab" onclick="switchAdminTab('orders')">📋 <span data-t="admin_orders">Заказы</span> <button class="admin-tab-close" onclick="closeTab(event,'orders')"><i class="fas fa-times"></i></button></div>
+<div class="admin-tab" onclick="switchAdminTab('reviews')">💬 <span data-t="admin_reviews">Отзывы</span> <button class="admin-tab-close" onclick="closeTab(event,'reviews')"><i class="fas fa-times"></i></button></div>
+<div class="admin-tab" onclick="switchAdminTab('add')">➕ <span data-t="admin_add">Добавить</span> <button class="admin-tab-close" onclick="closeTab(event,'add')"><i class="fas fa-times"></i></button></div>
+</div>
+<div class="admin-content">
+<div class="admin-section active" id="admin-products">
+<h2 style="margin-bottom:20px" data-t="admin_manage_products">Управление товарами</h2>
+<table class="admin-table">
+<thead><tr><th>ID</th><th data-t="table_name">Название</th><th data-t="table_brand">Бренд</th><th data-t="table_price">Цена</th><th data-t="table_category">Категория</th><th data-t="table_actions">Действия</th></tr></thead>
+<tbody id="adminProductsTable"></tbody>
+</table>
+</div>
+<div class="admin-section" id="admin-orders">
+<h2 style="margin-bottom:20px" data-t="admin_customer_orders">Заказы клиентов</h2>
+<table class="admin-table">
+<thead><tr><th>ID</th><th data-t="table_client">Клиент</th><th>Товары</th><th data-t="table_phone">Телефон</th><th data-t="table_total">Сумма</th><th data-t="table_payment">Оплата</th><th data-t="table_date">Дата</th></tr></thead>
+<tbody id="adminOrdersTable"></tbody>
+</table>
+</div>
+<div class="admin-section" id="admin-reviews">
+<h2 style="margin-bottom:20px" data-t="admin_manage_reviews">Управление отзывами</h2>
+<table class="admin-table">
+<thead><tr><th>ID</th><th>Товар</th><th>Имя</th><th>Оценка</th><th>Текст</th><th>Действия</th></tr></thead>
+<tbody id="adminReviewsTable"></tbody>
+</table>
+</div>
+<div class="admin-section" id="admin-add">
+<h2 style="margin-bottom:20px" data-t="admin_add_product">Добавить товар</h2>
+<form class="admin-form" onsubmit="addNewProduct(event)">
+<input type="text" id="newProdName" placeholder="Название товара" required data-t-placeholder="product_name">
+<input type="text" id="newProdBrand" placeholder="Бренд" required data-t-placeholder="brand">
+<input type="number" id="newProdPrice" placeholder="Цена (сом)" required data-t-placeholder="price_som">
+<input type="number" id="newProdOldPrice" placeholder="Старая цена (если есть скидка)" data-t-placeholder="old_price">
+<select id="newProdCat" required>
+<option value="" data-t="select_category">Выберите категорию</option>
+<option value="face" data-t="cat_face">Для лица</option>
+<option value="hair" data-t="cat_hair">Для волос</option>
+<option value="body" data-t="cat_body">Для тела</option>
+<option value="men" data-t="cat_men">Для мужчин</option>
+<option value="makeup" data-t="cat_makeup">Макияж</option>
+<option value="gifts" data-t="cat_gifts">Подарочные наборы</option>
+</select>
+<div class="img-upload-wrap">
+<label style="font-weight:500;font-size:.8rem;margin-bottom:4px;display:block" data-t="image_label">Изображение товара</label>
+<div class="img-upload-tabs">
+<button type="button" class="img-tab active" onclick="switchImgTab('url')" id="imgTabUrl">
+<i class="fas fa-link"></i> <span data-t="img_tab_url">URL ссылка</span>
+</button>
+<button type="button" class="img-tab" onclick="switchImgTab('file')" id="imgTabFile">
+<i class="fas fa-upload"></i> <span data-t="img_tab_file">Загрузить файл</span>
+</button>
+</div>
+<div id="imgUrlInput">
+<input type="text" id="newProdImg" placeholder="https://example.com/image.jpg" data-t-placeholder="image_url">
+</div>
+<div id="imgFileInput" style="display:none">
+<div class="file-upload-area" id="fileUploadArea">
+<i class="fas fa-cloud-upload-alt"></i>
+<div class="upload-text" data-t="upload_text">Нажмите или перетащите изображение сюда</div>
+<div class="upload-hint" data-t="upload_hint">JPG, PNG, WEBP (макс. 2MB)</div>
+<input type="file" id="imgFileInput" accept="image/*" onchange="handleFileSelect(event)">
+</div>
+<div class="upload-progress" id="uploadProgress"></div>
+</div>
+<div class="img-preview" id="imgPreview">
+<img id="imgPreviewImg" src="" alt="Preview">
+<button type="button" class="remove-img" onclick="removePreviewImg()" title="Удалить"><i class="fas fa-times"></i></button>
+</div>
+</div>
+<textarea id="newProdDesc" placeholder="Описание" rows="3" data-t-placeholder="description"></textarea>
+<input type="text" id="newProdType" placeholder="Тип (напр. Для всех типов)" data-t-placeholder="type_placeholder">
+<input type="text" id="newProdVol" placeholder="Объем (напр. 50 мл)" data-t-placeholder="vol_placeholder">
+<textarea id="newProdIng" placeholder="Состав через запятую (напр. Витамин C, Гиалурон)" rows="2" data-t-placeholder="ingredients_placeholder"></textarea>
+<button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> <span data-t="btn_add_product">Добавить товар</span></button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a class="logo" onclick="nav('home')" style="cursor:pointer;color:#fff;margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;text-decoration:none">
+<div class="logo-mark">🌸</div>
+<span class="logo-text" style="color:#fff">Nuskay <span style="color:var(--rose-light)">Beauty</span></span>
+</a>
+<p data-t="footer_desc">Ваш надёжный магазин оригинальной косметики в Оше. Красота доступна каждому!</p>
+<div class="f-social">
+<a href="https://www.instagram.com/s__ydykova?igsh=MW5idTcxeGc2czNqcQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://wa.me/996555680314" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a href="#"><i class="fab fa-telegram"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4 data-t="footer_catalog">Каталог</h4>
+<ul>
+<li><a onclick="nav('catalog',{cat:'face'})" data-t="cat_face">Для лица</a></li>
+<li><a onclick="nav('catalog',{cat:'hair'})" data-t="cat_hair">Для волос</a></li>
+<li><a onclick="nav('catalog',{cat:'body'})" data-t="cat_body">Для тела</a></li>
+<li><a onclick="nav('catalog',{cat:'men'})" data-t="cat_men">Для мужчин</a></li>
+<li><a onclick="nav('catalog',{cat:'makeup'})" data-t="cat_makeup">Макияж</a></li>
+<li><a onclick="nav('catalog',{cat:'gifts'})" data-t="cat_gifts">Подарочные наборы</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4 data-t="footer_info">Информация</h4>
+<ul>
+<li><a onclick="nav('about')" data-t="nav_about">О магазине</a></li>
+<li><a onclick="nav('products-info')" data-t="nav_products">О продукции</a></li>
+<li><a onclick="nav('brands')" data-t="nav_brands">Бренды</a></li>
+<li><a onclick="nav('delivery')" data-t="nav_delivery">Доставка и оплата</a></li>
+<li><a onclick="nav('partner')" data-t="nav_partner">Сотрудничество</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4 data-t="footer_contacts">Контакты</h4>
+<ul>
+<li><a href="https://wa.me/996555680314"><i class="fab fa-whatsapp" style="margin-right:6px"></i>0555 680 314</a></li>
+<li><a href="https://www.instagram.com/s__ydykova" target="_blank"><i class="fab fa-instagram" style="margin-right:6px"></i>@s__ydykova</a></li>
+<li><a href="https://2gis.kg/bishkek/geo/70030076150272489/72.800309,40.519517" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt" style="margin-right:6px"></i><span>Курманжан датка көчөсү, 123</span></a></li>
+<li><a><i class="fas fa-clock" style="margin-right:6px"></i><span data-t="contact_hours_val">Пн–Вс: 09:00–21:00</span></a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p data-t="footer_copyright">© 2026 Nuskay Beauty. Все права защищены.</p>
+<div class="f-pays"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fas fa-money-bill-wave"></i></div>
+</div>
+</div>
+</footer>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-wrap" id="successModal">
+<div class="modal">
+<div class="modal-icon"><i class="fas fa-check"></i></div>
+<h2 data-t="order_success">Заказ оформлен! 🎉</h2>
+<p data-t="order_success_desc">Спасибо за покупку! Мы уже отправили детали в WhatsApp и скоро свяжемся с вами.</p>
+<button class="btn btn-primary" onclick="closeModal()" data-t="btn_ok">Отлично!</button>
+</div>
+</div>
+<script>
+let isAdmin = false;
+let selectedPayment = 'online';
+let currentLang = localStorage.getItem('nb_lang') || 'ru';
+let uploadedImgData = '';
+let previousPage = 'home';
+const translations = {
+ru: {
+admin_login: "Админ кирүү", login: "Логин", password: "Пароль", login_btn: "Кирүү",
+no_account: "Аккаунт жокпу?", register_link: "Катталуу", login_min4: "Логин (мин. 4 символ)",
+password_secure: "Пароль (мин. 8 символ, сандар+тамгалар)", password_confirm: "Парольду кайталаңыз",
+phone: "Телефон (+996...)", email_optional: "Email (опционально)", google_optional: "Google аккаунт (опционально)",
+register_btn: "Катталуу", has_account: "Аккаунт барбы?", login_link: "Кирүү",
+security_note: "Коопсуздук:", security_desc: "Бир гана админ каттала алат. Пароль 8+ символ, сандар жана тамгалар менен болушу керек.",
+free_delivery: "Бесплатная доставка при заказе от 3000 сом",
+nav_home: "Главная", nav_catalog: "Каталог", nav_brands: "Бренды", nav_about: "О магазине",
+nav_products: "О продукции", nav_partner: "Сотрудничество", nav_delivery: "Доставка",
+nav_contacts: "Контакты", nav_admin: "Админ", nav_cart: "Корзина", nav_wishlist: "Избранное", search: "Поиск...",
+nav_address: "Адрес",
+filter_btn: "Фильтры", filter_title: "Фильтры",
+hero_badge: "Оригинальная косметика в Оше", hero_title: "Откройте вашу", hero_em: "естественную красоту",
+hero_desc: "Премиальная корейская и европейская косметика. Натуральные ингредиенты, видимый результат, быстрая доставка по всему Кыргызстану.",
+btn_catalog: "В каталог", stat_products: "Товаров", stat_brands: "Брендов", stat_clients: "Клиентов",
+bestseller: "Бестселлер", section_categories: "Категории", categories_title: "Всё для вашей красоты",
+categories_sub: "Найдите идеальный уход для себя", cat_face: "Для лица", cat_hair: "Для волос",
+cat_body: "Для тела", cat_men: "Для мужчин", cat_makeup: "Макияж", cat_gifts: "Подарки",
+section_hits: "Хиты продаж", popular_title: "Популярные товары", popular_sub: "Бестселлеры, которые полюбились тысячам клиентов",
+view_all: "Смотреть все", promo_title: "Скидка 20% на первый заказ! 🎉",
+promo_desc: "Используйте промокод при оформлении заказа и получите скидку на первую покупку. Ограниченное предложение!",
+promo_btn: "Выбрать товары", feat_delivery: "Быстрая доставка", feat_delivery_desc: "По Ошу за 1-2 дня, по КР за 3-5 дней",
+feat_original: "100% оригинал", feat_original_desc: "Гарантия подлинности всех товаров",
+feat_return: "Возврат 5 дней", feat_return_desc: "Лёгкий возврат, если не подошёл", feat_support: "Поддержка 24/7",
+catalog_title: "Каталог", sort_default: "Сортировка", sort_price_asc: "Цена ↑", sort_price_desc: "Цена ↓",
+sort_name: "По названию", sort_rating: "По рейтингу", filter_category: "Категория", filter_brand: "Бренд",
+filter_price: "Цена (сом)", price_from: "От", price_to: "До", btn_apply: "Применить", btn_reset: "Сбросить",
+cart_title: "Корзина", checkout_title: "Оформление заказа", contact_info: "Контактная информация",
+label_name: "Имя *", your_name: "Ваше имя", label_surname: "Фамилия *", surname: "Фамилия",
+label_phone: "Телефон *", label_email: "Email", delivery_address: "Адрес доставки", label_city: "Город *",
+select_city: "Выберите город", other: "Другой", label_address: "Адрес *", street_house_apt: "Улица, дом, квартира",
+label_comment: "Комментарий", additional_info: "Дополнительная информация...", delivery_method: "Способ доставки",
+delivery_courier: " Курьер по Ошу", delivery_1_2_days: "1-2 дня", delivery_regions: "📦 По регионам КР",
+delivery_3_5_days: "3-5 дней", delivery_pickup: "🏪 Самовывоз", delivery_pickup_addr: "г. Ош, Курманжан датка 123",
+free: "Бесплатно", payment_method: "Способ оплаты", payment_online: "Онлайн", payment_online_desc: "MBank, Elsom, Visa",
+payment_cash: "Наличные", payment_cash_desc: "При получении", btn_confirm: "Подтвердить заказ",
+wishlist_title: "Избранное", section_brands: "Бренды", brands_title: "Наши бренды",
+brands_desc: "Мы сотрудничаем только с проверенными производителями, чтобы вы получали исключительно оригинальную продукцию.",
+section_about: "О нас", about_title: "О магазине Nuskay Beauty",
+about_desc: "Nuskay Beauty — ведущий магазин оригинальной косметики в Оше, основанный с любовью к красоте и заботе о каждом клиенте.",
+about_mission: "Наша миссия", about_mission_desc: "Делать премиальную косметику доступной для каждой женщины в Кыргызстане",
+about_original: "100% оригинал", about_original_desc: "Все товары имеют сертификаты подлинности от официальных дистрибьюторов",
+about_expert: "Экспертный выбор", about_expert_desc: "Наши beauty-консультанты тщательно отбирают каждый продукт",
+about_clients: "10K+ клиентов", about_clients_desc: "Тысячи довольных покупательниц по всему Кыргызстану",
+about_history: "История магазина", about_history_desc: "Nuskay Beauty начала свой путь в 2020 году с небольшого онлайн-магазина в Instagram. За эти годы мы выросли в полноценный beauty-бутик с широчайшим ассортиментом корейской, европейской и американской косметики.",
+about_history_desc2: "Сегодня мы гордимся тем, что помогаем женщинам по всему Кыргызстану открывать лучшие бренды и находить продукты, которые действительно работают.",
+about_why: "Почему выбирают нас?", about_why_1: "Более 500 наименований оригинальной косметики",
+about_why_2: "Быстрая доставка по Ошу и всему Кыргызстану", about_why_3: "Персональные консультации по подбору косметики",
+about_why_4: "Гибкая система возврата в течение 14 дней", about_why_5: "Программа лояльности для постоянных клиентов",
+section_products: "О продукции", products_title: "Наша продукция",
+products_desc: "Мы предлагаем только проверенные, безопасные и эффективные косметические средства от ведущих мировых производителей.",
+prod_kbeauty: "K-Beauty", prod_kbeauty_desc: "Лучшие корейские бренды: COSRX, Laneige, Beauty of Joseon, Skin1004",
+prod_europe: "Европейская", prod_europe_desc: "Классика качества: La Roche-Posay, Bioderma",
+prod_natural: "Натуральная", prod_natural_desc: "Eco-friendly продукты с натуральными ингредиентами без вредных веществ",
+prod_makeup: "Декоративная", prod_makeup_desc: "MAC, Urban Decay — для любого образа",
+prod_quality: "Контроль качества", prod_quality_desc: "Каждый товар в нашем магазине проходит строгую проверку перед поступлением в продажу. Мы работаем напрямую с официальными дистрибьюторами и никогда не продаём контрафакт.",
+prod_quality_1: "Все товары сопровождаются сертификатами качества", prod_quality_2: "Соответствие стандартам безопасности ЕС и РК",
+prod_quality_3: "Правильное хранение при необходимых условиях", prod_quality_4: "Проверка сроков годности перед отправкой",
+prod_lines: "Популярные линейки", prod_lines_desc: "Уход за кожей, уход за волосами, декоративная косметика, парфюмерия, подарочные наборы — мы постоянно обновляем ассортимент и добавляем новинки по запросам наших клиентов.",
+btn_to_catalog: "Перейти в каталог", section_partner: "Сотрудничество", partner_title: "Сотрудничество",
+partner_desc: "Мы открыты к взаимовыгодному партнёрству и рассмотрим любые предложения о совместной работе.",
+partner_bloggers: "Блогеры", partner_bloggers_desc: "Мы сотрудничаем с Instagram, TikTok и YouTube блогерами на взаимовыгодных условиях",
+partner_salons: "Салоны красоты", partner_salons_desc: "Оптовые поставки профессиональной косметики для салонов и студий",
+partner_resellers: "Реселлеры", partner_resellers_desc: "Партнёрская программа для перепродажи с выгодными условиями закупки",
+partner_events: "Мероприятия", partner_events_desc: "Участие в beauty-выставках, ярмарках и других тематических событиях",
+partner_how: "Как стать партнёром?", partner_how_desc: "Для начала сотрудничества свяжитесь с нами любым удобным способом. Мы рассмотрим ваше предложение и ответим в течение 24 часов.",
+btn_whatsapp: "Написать в WhatsApp", section_delivery: "Доставка и оплата", delivery_title: "Доставка и оплата",
+delivery_desc: "Мы стараемся доставить ваш заказ как можно быстрее и удобнее. Выберите подходящий для вас вариант.",
+delivery_courier_price: "350 сом · 1-2 рабочих дня", delivery_regions_price: "500 сом · 3-5 рабочих дней",
+delivery_pickup_free: "Бесплатно · г. Ош, Курманжан датка 123", delivery_free: "Бесплатная доставка",
+delivery_free_desc: "При заказе от 3000 сом по Ошу", delivery_payment: "Способы оплаты",
+payment_opt1: "Наличными курьеру при получении", payment_opt2: "Перевод на Elsom / MBank / O!Деньги",
+payment_opt3: "Банковская карта (Visa/Mastercard)", payment_opt4: "Перевод через Momo",
+delivery_terms: "Условия доставки", delivery_terms_desc: "Заказы, оформленные до 14:00, отправляются в тот же день. Заказы после 14:00 — на следующий рабочий день. После отправки вы получите уведомление в WhatsApp с информацией об отслеживании.",
+btn_start_shopping: "Начать покупки", section_contacts: "Контакты", contacts_title: "Свяжитесь с нами",
+contacts_desc: "Мы всегда рады помочь! Выберите удобный способ связи.", contact_whatsapp: "WhatsApp",
+contact_instagram: "Instagram", contact_address: "Адрес", contact_address_val: "Курманжан датка көчөсү, 123",
+contact_hours: "Часы работы", contact_hours_val: "Пн–Вс: 09:00 – 21:00", contacts_write: "Написать нам",
+contacts_write_desc: "Для быстрого ответа напишите нам в WhatsApp. Мы отвечаем в течение нескольких минут!",
+admin_panel: "Админ панель", btn_logout: "Выйти", admin_products: "Товары", admin_orders: "Заказы",
+admin_add: "Добавить", admin_manage_products: "Управление товарами",
+table_name: "Название", table_brand: "Бренд", table_price: "Цена", table_category: "Категория",
+table_actions: "Действия", admin_customer_orders: "Заказы клиентов", table_client: "Клиент",
+table_phone: "Телефон", table_total: "Сумма", table_payment: "Оплата", table_date: "Дата",
+admin_add_product: "Добавить товар",
+product_name: "Название товара", brand: "Бренд", price_som: "Цена (сом)", old_price: "Старая цена (если есть скидка)",
+select_category: "Выберите категорию", image_url: "URL изображения", description: "Описание",
+btn_add_product: "Добавить товар", footer_desc: "Ваш надёжный магазин оригинальной косметики в Оше. Красота доступна каждому!",
+footer_catalog: "Каталог", footer_info: "Информация", footer_contacts: "Контакты",
+footer_copyright: "© 2026 Nuskay Beauty. Все права защищены.", order_success: "Заказ оформлен! 🎉",
+order_success_desc: "Спасибо за покупку! Мы уже отправили детали в WhatsApp и скоро свяжемся с вами.", btn_ok: "Отлично!",
+image_label: "Изображение товара", img_tab_url: "URL ссылка", img_tab_file: "Загрузить файл",
+upload_text: "Нажмите или перетащите изображение сюда", upload_hint: "JPG, PNG, WEBP (макс. 2MB)",
+upload_success: "Изображение загружено! ✓", upload_error: "Ошибка загрузки файла",
+upload_too_big: "Файл слишком большой (макс. 2MB)", upload_invalid: "Неверный формат файла",
+forgot_password: "Паролду унуттуңузбу?", recover_link: "Калыбына келтирүү", recover_btn: "Калыбына келтирүү", back_to_login: "Кирүүгө кайтуу",
+type_placeholder: "Тип (напр. Для всех типов)", vol_placeholder: "Объем (напр. 50 мл)", ingredients_placeholder: "Состав через запятую",
+admin_reviews: "Отзывы", admin_manage_reviews: "Управление отзывами"
+},
+kg: {
+admin_login: "Админ кирүү", login: "Логин", password: "Сыр сөз", login_btn: "Кирүү",
+no_account: "Аккаунт жокпу?", register_link: "Катталуу", login_min4: "Логин (мин. 4 белги)",
+password_secure: "Сыр сөз (мин. 8 белги, сан+тамга)", password_confirm: "Сыр сөздү кайталаңыз",
+phone: "Телефон (+996...)", email_optional: "Email (милдеттүү эмес)", google_optional: "Google аккаунт (милдеттүү эмес)",
+register_btn: "Катталуу", has_account: "Аккаунт барбы?", login_link: "Кирүү",
+security_note: "Коопсуздук:", security_desc: "Бир гана админ каттала алат. Сыр сөз 8+ белги, сан жана тамга менен болушу керек.",
+free_delivery: "3000 сомдон жогору заказдо жеткирүү акысыз",
+nav_home: "Башкы бет", nav_catalog: "Каталог", nav_brands: "Бренддер", nav_about: "Дүкөн жөнүндө",
+nav_products: "Өнүмдөр жөнүндө", nav_partner: "Кызматташуу", nav_delivery: "Жеткирүү",
+nav_contacts: "Байланыш", nav_admin: "Админ", nav_cart: "Себет", nav_wishlist: "Тандалгандар", search: "Издөө...",
+nav_address: "Дарек",
+filter_btn: "Чыпкалар", filter_title: "Чыпкалар",
+hero_badge: "Оштогу оригиналдуу косметика", hero_title: "Сиздин", hero_em: "жаратылыш сулуулугуңузду ачыңыз",
+hero_desc: "Премиум корей жана европа косметикасы. Табигый компоненттер, көрүнүктүү натыйжа, Кыргызстан боюнча тез жеткирүү.",
+btn_catalog: "Каталогго", stat_products: "Товарлар", stat_brands: "Бренддер", stat_clients: "Кардарлар",
+bestseller: "Бестселлер", section_categories: "Категориялар", categories_title: "Сулуулугуңуз үчүн баары",
+categories_sub: "Өзүңүзгө ылайыктуу кам көрүүнү табыңыз", cat_face: "Бет үчүн", cat_hair: "Чач үчүн",
+cat_body: "Дене үчүн", cat_men: "Эркектер үчүн", cat_makeup: "Макияж", cat_gifts: "Белектер",
+section_hits: "Сатылуучу товарлар", popular_title: "Популярдуу товарлар", popular_sub: "Миңдеген кардарлар сүйгөн бестселлерлер",
+view_all: "Баарын көрүү", promo_title: "Биринчи заказго 20% жеңилдик! 🎉",
+promo_desc: "Заказ бергенде промокодду колдонуңуз жана биринчи сатып алууга жеңилдик алыңыз. Чектелген сунуш!",
+promo_btn: "Товар тандоо", feat_delivery: "Тез жеткирүү", feat_delivery_desc: "Ош боюнча 1-2 күн, КР боюнча 3-5 күн",
+feat_original: "100% оригинал", feat_original_desc: "Бардык товарлардын чындыгына кепилдик",
+feat_return: "5 күндүк кайтаруу", feat_return_desc: "Эгер ылайык келбесе, оңой кайтаруу", feat_support: "24/7 колдоо",
+catalog_title: "Каталог", sort_default: "Сорттоо", sort_price_asc: "Баасы ↑", sort_price_desc: "Баасы ↓",
+sort_name: "Аталышы боюнча", sort_rating: "Рейтинг боюнча", filter_category: "Категория", filter_brand: "Бренд",
+filter_price: "Баасы (сом)", price_from: "Баштап", price_to: "Чейин", btn_apply: "Колдонуу", btn_reset: "Калыбына келтирүү",
+cart_title: "Себет", checkout_title: "Заказ берүү", contact_info: "Байланыш маалыматы",
+label_name: "Аты *", your_name: "Сиздин атыңыз", label_surname: "Фамилия *", surname: "Фамилия",
+label_phone: "Телефон *", label_email: "Email", delivery_address: "Жеткирүү дареги", label_city: "Шаар *",
+select_city: "Шаар тандаңыз", other: "Башка", label_address: "Дарек *", street_house_apt: "Көчө, үй, квартира",
+label_comment: "Комментарий", additional_info: "Кошумча маалымат...", delivery_method: "Жеткирүү ыкмасы",
+delivery_courier: "🚚 Ош боюнча курьер", delivery_1_2_days: "1-2 күн", delivery_regions: " КР аймактары боюнча",
+delivery_3_5_days: "3-5 күн", delivery_pickup: "🏪 Өзүңүз алып кетүү", delivery_pickup_addr: "Ош ш., Курманжан датка 123",
+free: "Акысыз", payment_method: "Төлөө ыкмасы", payment_online: "Онлайн", payment_online_desc: "MBank, Elsom, Visa",
+payment_cash: "Колго", payment_cash_desc: "Алганда", btn_confirm: "Заказды ырастоо",
+wishlist_title: "Тандалгандар", section_brands: "Бренддер", brands_title: "Биздин бренддер",
+brands_desc: "Биз текшерилген өндүрүүчүлөр менен гана кызматташабыз, сизге гана оригиналдуу өнүмдөрдү беребиз.",
+section_about: "Биз жөнүндө", about_title: "Nuskay Beauty дүкөнү жөнүндө",
+about_desc: "Nuskay Beauty — Оштогу оригиналдуу косметиканын алдыңкы дүкөнү, сулуулукка жана ар бир кардарга кам көрүү менен негизделген.",
+about_mission: "Биздин миссия", about_mission_desc: "Премиум косметиканы Кыргызстандагы ар бир аял үчүн жеткиликтүү кылуу",
+about_original: "100% оригинал", about_original_desc: "Бардык товарлар расмий дистрибьюторлордон чындык сертификаттарына ээ",
+about_expert: "Эксперттик тандоо", about_expert_desc: "Биздин бьюти-консультанттар ар бир өнүмдү терең тандашат",
+about_clients: "10K+ кардарлар", about_clients_desc: "Кыргызстан боюнча миңдеген ыраазы кардар аялдар",
+about_history: "Дүкөн тарыхы", about_history_desc: "Nuskay Beauty 2020-жылы Instagram'дагы кичинекей онлайн-дүкөн менен жолун баштаган. Бул жылдар ичинде биз корей, европа жана америка косметикасынын кеңири ассортиментине ээ болгон толук бьюти-бутикке өстүк.",
+about_history_desc2: "Бүгүн биз Кыргызстан боюнча аялдарга эң жакшы бренддерди ачууга жана иштей турган өнүмдөрдү табууга жардам бергенибиз менен сыймыктанабыз.",
+about_why: "Эмне үчүн бизди тандашат?", about_why_1: "500дөн ашык оригиналдуу косметика аталыштары",
+about_why_2: "Ош жана бүт Кыргызстан боюнча тез жеткирүү", about_why_3: "Косметика тандоо боюнча жеке консультациялар",
+about_why_4: "14 күн ичинде ийкемдүү кайтаруу системасы", about_why_5: "Туруктуу кардарлар үчүн лоялдуулук программасы",
+section_products: "Өнүмдөр жөнүндө", products_title: "Биздин өнүмдөр",
+products_desc: "Биз дүйнөлүк алдыңкы өндүрүүчүлөрдүн текшерилген, коопсуз жана натыйжалуу косметикалык каражаттарын гана сунуштайбыз.",
+prod_kbeauty: "K-Beauty", prod_kbeauty_desc: "Эң жакшы корей бренддер: COSRX, Laneige, Beauty of Joseon, Skin1004",
+prod_europe: "Европалык", prod_europe_desc: "Сапат классикасы: La Roche-Posay, Bioderma",
+prod_natural: "Табигый", prod_natural_desc: "Зыяндуу заттарсыз табигый компоненттер менен эко-достук өнүмдөр",
+prod_makeup: "Декоративдик", prod_makeup_desc: "MAC, Urban Decay — каалаган образ үчүн",
+prod_quality: "Сапатты көзөмөлдөө", prod_quality_desc: "Биздин дүкөндөгү ар бир товар сатууга киргизүүдөн мурун катуу текшерүүдөн өтөт. Биз расмий дистрибьюторлор менен түздөн-түз иштейбиз жана эч качан контрафакт сатпайбыз.",
+prod_quality_1: "Бардык товарлар сапат сертификаттары менен коштолот", prod_quality_2: "ЕС жана РК коопсуздук стандарттарына ылайыктуулук",
+prod_quality_3: "Зарыл шарттарда туура сактоо", prod_quality_4: "Жөнөтүүдөн мурун жарамдуулук мөөнөттөрүн текшерүү",
+prod_lines: "Популярдуу линиялар", prod_lines_desc: "Терини кам көрүү, чачты кам көрүү, декоративдик косметика, парфюмерия, белек топтомдору — биз ассортиментти туруктуу жаңыртып, кардарларыбыздын суроо-талаптары боюнча жаңылыктарды кошобуз.",
+btn_to_catalog: "Каталогго өтүү", section_partner: "Кызматташуу", partner_title: "Кызматташуу",
+partner_desc: "Биз өз ара пайдалуу өнөктөштүккө ачыкпыз жана биргелешкен иш боюнча каалаган сунуштарды карап көрөбүз.",
+partner_bloggers: "Блогерлер", partner_bloggers_desc: "Биз Instagram, TikTok жана YouTube блогерлери менен өз ара пайдалуу шарттарда кызматташабыз",
+partner_salons: "Сулуулук салондору", partner_salons_desc: "Салондор жана студиялар үчүн профессионалдуу косметиканын оптомдук жеткирүүлөрү",
+partner_resellers: "Реселлерлер", partner_resellers_desc: "Пайдалуу сатып алуу шарттары менен кайра сатуу үчүн өнөктөш программасы",
+partner_events: "Иш-чаралар", partner_events_desc: "Бьюти-көргөзмөлөр, ярмаркалар жана башка тематикалык иш-чараларга катышуу",
+partner_how: "Өнөктөш кантип болуу керек?", partner_how_desc: "Кызматташууну баштоо үчүн биз менен ыңгайлуу ыкма менен байланышыңыз. Биз сиздин сунушуңузду карап, 24 саат ичинде жооп беребиз.",
+btn_whatsapp: "WhatsApp'ка жазуу", section_delivery: "Жеткирүү жана төлөө", delivery_title: "Жеткирүү жана төлөө",
+delivery_desc: "Биз заказуңузду мүмкүн болушунча тез жана ыңгайлуу жеткирүүгө аракет кылабыз. Сизге ылайыктуу вариантты тандаңыз.",
+delivery_courier_price: "350 сом · 1-2 жумушчу күн", delivery_regions_price: "500 сом · 3-5 жумушчу күн",
+delivery_pickup_free: "Акысыз · Ош ш., Курманжан датка 123", delivery_free: "Акысыз жеткирүү",
+delivery_free_desc: "Ош боюнча 3000 сомдон жогору заказдо", delivery_payment: "Төлөө ыкмалары",
+payment_opt1: "Курьерге колго алганда", payment_opt2: "Elsom / MBank / O!Деньги аркылуу которуу",
+payment_opt3: "Банк картасы (Visa/Mastercard)", payment_opt4: "Momo аркылуу которуу",
+delivery_terms: "Жеткирүү шарттары", delivery_terms_desc: "14:00гө чейин расмийделген заказдар ошол эле күнү жөнөтүлөт. 14:00дөн кийинки заказдар — кийинки жумушчу күнү. Жөнөтүлгөндөн кийин сизге WhatsApp аркылуу байкоо маалыматы менен билдирүү келет.",
+btn_start_shopping: "Сатып алууну баштоо", section_contacts: "Байланыш", contacts_title: "Биз менен байланышыңыз",
+contacts_desc: "Биз ар дайым жардам берүүгө даярбыз! Байланышуунун ыңгайлуу ыкмасын тандаңыз.", contact_whatsapp: "WhatsApp",
+contact_instagram: "Instagram", contact_address: "Дарек", contact_address_val: "Курманжан датка көчөсү, 123",
+contact_hours: "Жумуш убактысы", contact_hours_val: "Дүй-Жек: 09:00 – 21:00", contacts_write: "Бизге жазуу",
+contacts_write_desc: "Тез жооп алуу үчүн бизге WhatsApp'ка жазыңыз. Биз бир нече мүнөт ичинде жооп беребиз!",
+admin_panel: "Админ панел", btn_logout: "Чыгуу", admin_products: "Товарлар", admin_orders: "Заказдар",
+admin_add: "Кошуу", admin_manage_products: "Товарларды башкаруу",
+table_name: "Аталышы", table_brand: "Бренд", table_price: "Баасы", table_category: "Категория",
+table_actions: "Аракеттер", admin_customer_orders: "Кардарлардын заказдары", table_client: "Кардар",
+table_phone: "Телефон", table_total: "Сумма", table_payment: "Төлөө", table_date: "Дата",
+admin_add_product: "Товар кошуу",
+product_name: "Товардын аталышы", brand: "Бренд", price_som: "Баасы (сом)", old_price: "Эски баасы (эгер жеңилдик бар болсо)",
+select_category: "Категория тандаңыз", image_url: "Сүрөттүн URL'и", description: "Сүрөттөмө",
+btn_add_product: "Товар кошуу", footer_desc: "Оштогу оригиналдуу косметиканын ишенимдүү дүкөнүңүз. Сулуулук ар бирине жеткиликтүү!",
+footer_catalog: "Каталог", footer_info: "Маалымат", footer_contacts: "Байланыш",
+footer_copyright: "© 2026 Nuskay Beauty. Бардык укуктар корголгон.", order_success: "Заказ берилди! ",
+order_success_desc: "Сатып алганыңыз үчүн рахмат! Биз деталдарды WhatsApp'ка жөнөттүк жана тез арада сиз менен байланышабыз.", btn_ok: "Жакшы!",
+image_label: "Товардын сүрөтү", img_tab_url: "URL шилтеме", img_tab_file: "Файл жүктөө",
+upload_text: "Басыңыз же сүрөттү бул жерге таштаңыз", upload_hint: "JPG, PNG, WEBP (макс. 2MB)",
+upload_success: "Сүрөт жүктөлдү! ✓", upload_error: "Файл жүктөө катасы",
+upload_too_big: "Файл өтө чоң (макс. 2MB)", upload_invalid: "Туура эмес файл форматы",
+forgot_password: "Паролду унуттуңузбу?", recover_link: "Калыбына келтирүү", recover_btn: "Калыбына келтирүү", back_to_login: "Кирүүгө кайтуу",
+type_placeholder: "Типи (мис. Бардык типтер үчүн)", vol_placeholder: "Көлөмү (мис. 50 мл)", ingredients_placeholder: "Курамы запятая менен",
+admin_reviews: "Пикирлер", admin_manage_reviews: "Пикирлерди башкаруу"
+}
+};
+let PRODUCTS = [
+{id:1,name:"Увлажняющий крем с гиалуроновой кислотой",brand:"COSRX",price:1850,oldPrice:2200,cat:"face",img:"https://strgimgr.umico.az/img/product/280/77dc6a71-24c9-47b1-9fb0-68071037b441.jpeg",rating:4.8,reviews:124,badge:"hit",desc:"Интенсивно увлажняющий крем с гиалуроновой кислотой для всех типов кожи.",ing:["Гиалуроновая кислота","Ниацинамид","Пантенол"],type:"Для всех типов",vol:"50 мл",saleEnd:new Date(Date.now()+7*24*60*60*1000).toISOString()},
+{id:2,name:"Сыворотка с витамином C Brightening",brand:"Beauty of Joseon",price:1650,oldPrice:null,cat:"face",img:"https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/boj/boj90647/l/55.jpg",rating:4.9,reviews:89,badge:"new",desc:"С экстрактом центеллы и витамином С для улучшения тона кожи.",ing:["Витамин C 15%","Феруловая кислота","Витамин E"],type:"Нормальная/комбинированная",vol:"30 мл"},
+{id:3,name:"Мицеллярная вода",brand:"Bioderma",price:950,oldPrice:1200,cat:"face",img:"https://media.uteka.ru/media/512/0/93/093d07f4b21bb5ec56cdb1acc3776280.jpg",rating:4.7,reviews:256,badge:"sale",desc:"Мягкая мицеллярная вода эффективно удаляет макияж и загрязнения без раздражения.",ing:["Вода, ПЭГ-6, Фруктоолигосахариды"],type:"Для всех типов",vol:"1000 мл",saleEnd:new Date(Date.now()+7*24*60*60*1000).toISOString()},
+{id:4,name:"Пенка для умывания",brand:"CeraVe",price:1250,oldPrice:null,cat:"face",img:"https://cdn-sh1.vigbo.com/shops/1224ffb2fe23376536bc362c79fc9f30/products/21647245/images/3-a52d7c6b42c0823d78c8e6b73b51bb52.jpg",rating:4.6,reviews:178,badge:null,desc:"Очищающая пенка с церамидами для нормальной и жирной кожи.",ing:["Церамиды","Гиалуроновая кислота","Ниацинамид"],type:"Нормальная/жирная",vol:"236 мл"},
+{id:5,name:"Тонер с центеллой азиатской",brand:"COSRX",price:1450,oldPrice:1650,cat:"face",img:"https://moonglow.md/wp-content/uploads/2024/12/laneige-cica-sleeping-mask-60ml-1.jpg",rating:4.8,reviews:145,badge:"sale",desc:"Успокаивающий тонер с 80% экстрактом центеллы азиатской для чувствительной кожи.",ing:["Центелла 80%","Гиалуроновая кислота","Пантенол"],type:"Чувствительная кожа",vol:"60 мл",saleEnd:new Date(Date.now()+7*24*60*60*1000).toISOString()},
+{id:6,name:"Ночная маска Sleeping Pack",brand:"Estée Lauder",price:2100,oldPrice:3000,cat:"face",img:"https://pcdn.goldapple.ru/p/p/19000326820/imgmain_b590a7acdac644599ee1bc66532fa19d.jpeg",rating:4.8,reviews:145,badge:"sale",desc:"Культовая ночная маска для глубокого увлажнения кожи во время сна.",ing:["Гиалуроновая кислота","Экстракт абрикоса","Витамин C"],type:"Сухая/нормальная",vol:"70 мл",saleEnd:new Date(Date.now()+7*24*60*60*1000).toISOString()},
+{id:7,name:"Тоник с AHA/BHA кислотами",brand:"COSRX",price:1400,oldPrice:null,cat:"face",img:"https://moonglow.md/wp-content/uploads/2024/02/COSRX-Refresh-AHA-BHA-VitaminC-Daily-Toner-150ml-2-min.jpg",rating:4.7,reviews:203,badge:"hit",desc:"Эксфолиирующий тоник для глубокого очищения пор и борьбы с акне.",ing:["AHA 7%","BHA 1%","Экстракт яблока"],type:"Жирная/проблемная",vol:"150 мл"},
+{id:8,name:"Сыворотка с ретинолом",brand:"L'Oréal Professionnel",price:2450,oldPrice:2800,cat:"face",img:"https://www.sasa.com/cdn/shop/files/110463317001-1_ee791c9d-fa72-486d-9cb8-377503b8a258.jpg?v=1722253718",rating:4.7,reviews:98,badge:"sale",desc:"Антивозрастная сыворотка с ретинолом 0.3% для разглаживания морщин.",ing:["Ретинол 0.3%","Витамин E","Гиалуроновая кислота"],type:"Зрелая кожа",vol:"30 мл",saleEnd:new Date(Date.now()+7*24*60*60*1000).toISOString()},
+{id:9,name:"Маска для волос",brand:"Kérastase",price:2800,oldPrice:3200,cat:"hair",img:"https://m.media-amazon.com/images/I/51aY-VmkllL._AC_UF894,1000_QL80_.jpg",rating:4.9,reviews:43,badge:"sale",desc:"Роскошная профессиональная маска для глубокого питания и восстановления.",ing:["Масло макадамии","Кератин","Масло ши"],type:"Сухие волосы",vol:"200 мл",saleEnd:new Date(Date.now()+7*24*60*60*1000).toISOString()},
+{id:10,name:"Масло для волос",brand:"L'Occitane",price:3200,oldPrice:null,cat:"hair",img:"https://i.ebayimg.com/images/g/z2EAAOSwcatmuwuM/s-l1200.webp",rating:4.8,reviews:156,badge:"hit",desc:"Питательное масло для волос с натуральными экстрактами.",ing:["Масло миндаля","Витамин E","Экстракт лаванды"],type:"Для всех типов",vol:"100 мл"},
+{id:11,name:"Масло для тела",brand:"Bio-Oil",price:1200,oldPrice:null,cat:"body",img:"https://i.letu.ru/common/img/pim/2025/05/AUX_f4724189-ba14-4041-ac42-99264b263a71.jpg",rating:4.5,reviews:98,badge:null,desc:"Натуральное масло для тела против растяжек, рубцов и неровного тона.",ing:["Масло розы","Витамин E","Масло жожоба"],type:"Для всех типов",vol:"125 мл"},
+{id:12,name:"Набор «Корейский уход»",brand:"Bio-Oil",price:3800,oldPrice:null,cat:"gifts",img:"https://basket-14.wbbasket.ru/vol2154/part215472/215472908/images/big/1.webp",rating:4.8,reviews:45,badge:"new",desc:"Пенка, тонер, сыворотка, крем, патчи — полный k-beauty ритуал.",ing:["Набор из 5 средств"],type:"Универсальный",vol:"Набор"},
+];
+if(localStorage.getItem('nb_products')) {
+try { PRODUCTS = JSON.parse(localStorage.getItem('nb_products')); } catch(e) {}
+}
+let REVIEWS = JSON.parse(localStorage.getItem('nb_reviews')) || [
+{pid:1,name:"Айгуль К.",date:"15 марта 2026",r:5,text:"Отличный крем! Кожа стала намного лучше. Рекомендую всем!"},
+{pid:2,name:"Нурия С.",date:"5 марта 2026",r:5,text:"Заказываю уже второй раз. Эффект потрясающий!"},
+{pid:3,name:"Алина Т.",date:"1 марта 2026",r:5,text:"Лучшая мицеллярка! Не щиплет глаза, отлично снимает макияж."}
+];
+const BRANDS_DATA = [
+{name:"Beauty of Joseon",country:"🇰🇷 Корея",img:"https://amoreshop.com.ua/media/3d/fb/07/1719837860/beautyofjoseon.jpg"},
+{name:"Bio-Oil",country:"🇿 ЮАР",img:"https://beautydiscount.ru/upload/iblock/044/p4mwgk6hmaif10ylmeuzv0zyhdeybfqw.jpg"},
+{name:"Bioderma",country:"🇷 Франция",img:"https://m.media-amazon.com/images/S/aplus-media/sota/37de93af-10e4-4913-9f32-08348a6fc104.__CR0,0,970,600_PT0_SX970_V1___.png"},
+{name:"COSRX",country:"🇰 Корея",img:"https://beautylau.fr/cdn/shop/articles/cosrx-739579_662955e3-603c-47d5-9071-320a4167600c.webp?v=1755162012"},
+{name:"CeraVe",country:"🇺 США",img:"https://brandwiki.ru/up/brands/product/210507_1974.webp"},
+{name:"Estée Lauder",country:"🇸 США",img:"https://cdn.worldvectorlogo.com/logos/estee-lauder-1.svg"},
+{name:"K-Beauty Set",country:"🇰🇷 Корея",img:"https://cdn.zochil.shop/dcb47449-bc17-49f8-b174-b8bfff4db51b.png"},
+{name:"Kérastase",country:"🇫🇷 Франция",img:"https://stepen.ua/content/shop/producer/kerastase_197.png"},
+{name:"L'Occitane",country:"🇫 Франция",img:"https://toplogos.ru/images/logo-loccitane.jpg"},
+{name:"L'Oréal Professionnel",country:"🇫 Франция",img:"https://shop.profcosmo.ru/upload/iblock/d83/ql4dx0yt0lsveghq7znzmjvw5ivct4t0.jpg"},
+];
+let cart = JSON.parse(localStorage.getItem('nb_cart')||'[]');
+let wishlist = JSON.parse(localStorage.getItem('nb_wish')||'[]');
+let filteredProds = [...PRODUCTS];
+let deliveryCost = 350;
+let currentRating = 0;
+let orders = JSON.parse(localStorage.getItem('nb_orders')||'[]');
+window.addEventListener('load',()=>{ setTimeout(()=>{document.getElementById('preloader').classList.add('hidden');},2500); });
+function toggleLanguage(){
+currentLang = currentLang === 'ru' ? 'kg' : 'ru';
+localStorage.setItem('nb_lang', currentLang);
+document.getElementById('langBtn').textContent = currentLang === 'ru' ? 'РУ' : 'КГ';
+document.body.setAttribute('data-lang', currentLang);
+applyTranslations();
+}
+function applyTranslations(){
+const t = translations[currentLang];
+document.querySelectorAll('[data-t]').forEach(el => {
+const key = el.getAttribute('data-t');
+if(t[key]) el.textContent = t[key];
+});
+document.querySelectorAll('[data-t-placeholder]').forEach(el => {
+const key = el.getAttribute('data-t-placeholder');
+if(t[key]) el.placeholder = t[key];
+});
+}
+const ADMIN_STORAGE_KEY = 'nb_admin_secure';
+function openAdmin(){
+const adminData = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || 'null');
+if(!adminData){ showAuth('register'); }
+else if(!isAdmin){ showAuth('login'); }
+else{ nav('admin'); }
+}
+function showAuth(mode){
+document.getElementById('adminAuth').style.display='flex';
+toggleAuth(mode);
+}
+function closeAdminAuth(){
+document.getElementById('adminAuth').style.display='none';
+['loginUser','loginPass','regLogin','regPass','regPassConfirm','regPhone','regEmail','regGoogle'].forEach(id=>{
+const el = document.getElementById(id); if(el) el.value = '';
+});
+document.getElementById('authHint').textContent='';
+}
+function recoverAccount(){
+const adminData = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || 'null');
+if(!adminData){
+toast(currentLang === 'ru' ? 'Админ катталган эмес!' : 'Админ катталган эмес!', 'err');
+return;
+}
+const email = document.getElementById('recoveryEmail').value.trim();
+const phone = document.getElementById('recoveryPhone').value.trim();
+if(email && email === adminData.email){
+showRecoveryInfo(adminData, 'email');
+return;
+}
+if(phone && phone === adminData.phone){
+showRecoveryInfo(adminData, 'phone');
+return;
+}
+toast(currentLang === 'ru' ? 'Маалымат табылган жок!' : 'Маалымат табылган жок!', 'err');
+}
+function showRecoveryInfo(adminData, method){
+const methodText = currentLang === 'ru' ?
+(method === 'email' ? 'Email аркылуу' : 'Телефон аркылуу') :
+(method === 'email' ? 'Email аркылуу' : 'Телефон аркылуу');
+const infoText = currentLang === 'ru' ?
+`Логин: ${adminData.login}\nТелефон: ${adminData.phone}\nEmail: ${adminData.email || 'Жок'}` :
+`Логин: ${adminData.login}\nТелефон: ${adminData.phone}\nEmail: ${adminData.email || 'Жок'}`;
+alert(`${methodText} табылды:\n${infoText}`);
+toggleAuth('login');
+}
+function toggleAuth(mode){
+const loginForm=document.getElementById('loginForm'),
+regForm=document.getElementById('registerForm'),
+recoveryForm=document.getElementById('recoveryForm');
+const title=document.getElementById('authTitle'), hint=document.getElementById('authHint');
+if(mode==='login'){
+loginForm.style.display='block';
+regForm.style.display='none';
+if(recoveryForm) recoveryForm.style.display='none';
+title.innerHTML='<i class="fas fa-lock"></i> <span data-t="admin_login">Админ кирүү</span>';
+hint.textContent='';
+}else if(mode==='register'){
+loginForm.style.display='none';
+regForm.style.display='block';
+if(recoveryForm) recoveryForm.style.display='none';
+title.innerHTML='<i class="fas fa-user-plus"></i> <span data-t="register_btn">Катталуу</span>';
+hint.textContent = currentLang === 'ru' ? 'Пароль мин. 8 символов, должен содержать цифры и буквы' : 'Сыр сөз мин. 8 белги, сан жана тамга болушу керек';
+} else if(mode === 'recovery'){
+loginForm.style.display='none';
+regForm.style.display='none';
+if(recoveryForm){
+recoveryForm.style.display='block';
+title.innerHTML='<i class="fas fa-key"></i> <span>Аккаунтту калыбына келтирүү</span>';
+hint.textContent = '';
+}
+}
+applyTranslations();
+}
+function validatePassword(pwd){ return pwd.length >= 8 && /[A-Za-z]/.test(pwd) && /[0-9]/.test(pwd); }
+function simpleHash(str){ let hash = 0; for(let i=0; i<str.length; i++){ hash = ((hash << 5) - hash) + str.charCodeAt(i); hash |= 0; } return hash.toString(36); }
+function doRegister(){
+if(localStorage.getItem(ADMIN_STORAGE_KEY)){ toast(currentLang === 'ru' ? 'Админ уже зарегистрирован!' : 'Админ мурун катталган!', 'err'); return; }
+const login = document.getElementById('regLogin').value.trim(), pass = document.getElementById('regPass').value;
+const passConfirm = document.getElementById('regPassConfirm').value, phone = document.getElementById('regPhone').value.trim();
+const email = document.getElementById('regEmail').value.trim(), google = document.getElementById('regGoogle').value.trim();
+if(login.length < 4){ toast(currentLang === 'ru' ? 'Логин мин. 4 символа!' : 'Логин мин. 4 белги!', 'err'); return; }
+if(!validatePassword(pass)){ toast(currentLang === 'ru' ? 'Пароль должен содержать мин. 8 символов, цифры и буквы!' : 'Сыр сөз мин. 8 белги, сан жана тамга болушу керек!', 'err'); return; }
+if(pass !== passConfirm){ toast(currentLang === 'ru' ? 'Пароли не совпадают!' : 'Сыр сөздөр дал келбейт!', 'err'); return; }
+if(!/^\+996\d{9}$/.test(phone)){ toast(currentLang === 'ru' ? 'Неверный формат телефона!' : 'Телефон форматы туура эмес!', 'err'); return; }
+const adminData = { login: login.toLowerCase(), passHash: simpleHash(pass), phone: phone, email: email || null, google: google || null, createdAt: new Date().toISOString(), lastLogin: null };
+localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminData));
+isAdmin = true; closeAdminAuth(); nav('admin');
+toast(currentLang === 'ru' ? 'Регистрация успешна! ✓' : 'Катталуу ийгиликтүү! ✓', 'success');
+}
+function checkLogin(){
+const adminData = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || 'null');
+if(!adminData){ toast(currentLang === 'ru' ? 'Админ не зарегистрирован!' : 'Админ катталган эмес!', 'err'); showAuth('register'); return; }
+const login = document.getElementById('loginUser').value.trim().toLowerCase(), pass = document.getElementById('loginPass').value;
+if(login === adminData.login && simpleHash(pass) === adminData.passHash){
+isAdmin = true; adminData.lastLogin = new Date().toISOString();
+localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminData));
+localStorage.setItem('nb_admin_session', Date.now().toString());
+closeAdminAuth(); nav('admin');
+toast(currentLang === 'ru' ? 'Добро пожаловать, админ! ✓' : 'Кош келиңиз, админ! ✓', 'success');
+}else{
+toast(currentLang === 'ru' ? 'Неверный логин или пароль!' : 'Логин же сыр сөз туура эмес!', 'err');
+document.getElementById('loginPass').value = '';
+let attempts = parseInt(localStorage.getItem('nb_login_attempts') || '0') + 1;
+localStorage.setItem('nb_login_attempts', attempts.toString());
+if(attempts >= 3){ setTimeout(()=>{ localStorage.removeItem('nb_login_attempts'); }, 300000); }
+}
+}
+function logoutAdmin(){ isAdmin = false; localStorage.removeItem('nb_admin_session'); nav('home'); toast(currentLang === 'ru' ? 'Вы вышли из админ-панели' : 'Админ панелден чыктыңыз', 'info'); }
+function checkAdminSession(){ const session = localStorage.getItem('nb_admin_session'), adminData = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || 'null'); if(session && adminData){ const sessionTime = parseInt(session), now = Date.now(); if(now - sessionTime < 24 * 60 * 60 * 1000){ isAdmin = true; return true; } } return false; }
+function nav(page, params={}) {
+if (page !== 'product') {
+previousPage = page;
+}
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+const pg = document.getElementById('page-'+page); if(pg) pg.classList.add('active');
+document.querySelectorAll('.nav-links a').forEach(a=>{ a.classList.remove('active'); if(a.dataset.p===page) a.classList.add('active'); });
+switch(page){ case 'home': renderPopular(); break; case 'catalog': renderCatalog(params); break; case 'product': renderDetail(params.id); break; case 'cart': renderCart(); break; case 'checkout': renderCoSummary(); break; case 'wishlist': renderWishlist(); break; case 'brands': renderBrands(); break; case 'admin': if(!isAdmin && !checkAdminSession()){ openAdmin(); return; } isAdmin=true; renderAdmin(); break; }
+window.scrollTo({top:0,behavior:'smooth'}); setTimeout(applyTranslations, 100);
+}
+function goBack() {
+nav(previousPage || 'home');
+}
+function stars(r){ let s=''; for(let i=1;i<=5;i++){ if(i<=Math.floor(r)) s+='<i class="fas fa-star"></i>'; else if(i-.5<=r) s+='<i class="fas fa-star-half-alt"></i>'; else s+='<i class="far fa-star"></i>'; } return s; }
+function getCountdown(endDate){ const now=new Date().getTime(), end=new Date(endDate).getTime(), diff=end-now; if(diff<=0) return null; const days=Math.floor(diff/(1000*60*60*24)), hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60)), minutes=Math.floor((diff%(1000*60*60))/(1000*60)); return {days,hours,minutes}; }
+function renderCountdown(endDate){ const cd=getCountdown(endDate); if(!cd) return ''; return `<div class="countdown"><div class="countdown-item"><span class="num">${String(cd.days).padStart(2,'0')}</span><span class="lbl">${currentLang==='ru'?'дней':'күн'}</span></div><div class="countdown-item"><span class="num">${String(cd.hours).padStart(2,'0')}</span><span class="lbl">${currentLang==='ru'?'часов':'саат'}</span></div><div class="countdown-item"><span class="num">${String(cd.minutes).padStart(2,'0')}</span><span class="lbl">${currentLang==='ru'?'минут':'мүнөт'}</span></div></div>`; }
+function productCard(p){
+const inW = wishlist.includes(p.id);
+const badgeLabel = p.badge==='sale'?(currentLang==='ru'?'Скидка':'Арзандатуу'):p.badge==='new'?(currentLang==='ru'?'Новинка':'Жаңы'):(currentLang==='ru'?'Хит':'Хит');
+const oldP = p.oldPrice?`<span class="price-old">${p.oldPrice.toLocaleString()} сом</span>`:'';
+const pct = p.oldPrice?`<span class="price-pct">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>`:'';
+const saleTimerHTML = (p.badge === 'sale' && p.saleEnd) ? `<span class="sale-timer-live" data-end="${p.saleEnd}">00д:00ч:00м</span>` : '';
+return `<div class="product-card">${p.badge?`<div class="p-badge-wrap"><span class="p-badge ${p.badge==='new'?'new-':p.badge}">${badgeLabel}</span>${saleTimerHTML}</div>`:''}<div class="p-img" onclick="nav('product',{id:${p.id}})"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="p-overlay">${currentLang==='ru'?'Подробнее →':'Кененирээк →'}</div><button class="p-wish ${inW?'active':''}" onclick="event.stopPropagation();toggleWish(${p.id},this)"><i class="${inW?'fas':'far'} fa-heart"></i></button></div><div class="p-info"><div class="p-brand">${p.brand}</div><div class="p-name">${p.name}</div><div class="p-stars">${stars(p.rating)}<span>(${p.reviews})</span></div><div class="p-price"><span class="price-now">${p.price.toLocaleString()} сом</span>${oldP}${pct}</div><div class="p-actions"><button class="btn btn-primary btn-sm" onclick="addCart(${p.id})"><i class="fas fa-shopping-bag"></i> ${currentLang==='ru'?'Купить':'Сатып алуу'}</button><button class="btn btn-ghost btn-sm" onclick="nav('product',{id:${p.id}})"><i class="fas fa-eye"></i></button></div></div></div>`;
+}
+function renderPopular(){ const popular = PRODUCTS.filter(p=>p.badge==='hit'||p.rating>=4.7).slice(0,8); document.getElementById('popularGrid').innerHTML = popular.map(productCard).join(''); }
+function renderCatalog(params={}){
+if(params.cat){
+setTimeout(() => {
+document.querySelectorAll('input[name="category"][type="checkbox"]').forEach(c => {
+c.checked = (c.value === params.cat);
+});
+}, 100);
+}
+applyFilters();
+}
+function applyFilters(){
+const catCheckboxes = document.querySelectorAll('.filter-opts input[name="category"]:checked');
+const cats = [...catCheckboxes].map(c=>c.value);
+const brands = [...document.querySelectorAll('#brandFilters input:checked')].map(c=>c.value);
+const minP = parseInt(document.getElementById('pMin').value)||0, maxP = parseInt(document.getElementById('pMax').value)||Infinity;
+const searchIn = document.getElementById('searchIn');
+const q = searchIn ? searchIn.value.toLowerCase() : '';
+filteredProds = PRODUCTS.filter(p=>{
+if(cats.length && !cats.includes(p.cat)) return false;
+if(brands.length && !brands.includes(p.brand)) return false;
+if(p.price<minP||p.price>maxP) return false;
+if(q && !p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) return false;
+return true;
+});
+renderBrandList(); const grid = document.getElementById('catGrid');
+const countText = currentLang==='ru' ? `Найдено: ${filteredProds.length} товаров` : `Табылды: ${filteredProds.length} товар`;
+document.getElementById('catCount').textContent = countText;
+if(!filteredProds.length){ const notFoundText = currentLang==='ru' ? 'Товары не найдены' : 'Товарлар табылган жок'; grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-soft)"><i class="fas fa-search" style="font-size:2.5rem;color:var(--rose-light);display:block;margin-bottom:16px"></i>${notFoundText}</div>`; }
+else { grid.innerHTML = filteredProds.map(productCard).join(''); }
+syncMobFilter();
+}
+function clearCategoryFilter(){
+document.querySelectorAll('.filter-opts input[name="category"]').forEach(c => c.checked = false);
+applyFilters();
+}
+function clearBrandFilter(){
+document.querySelectorAll('#brandFilters input').forEach(c => c.checked = false);
+applyFilters();
+}
+function renderBrandList(){ const brands = [...new Set(PRODUCTS.map(p=>p.brand))].sort(); document.getElementById('brandFilters').innerHTML = brands.map(b=>`<label class="f-opt"><input type="checkbox" value="${b}" onchange="applyFilters()"> ${b}</label>`).join(''); }
+function doSort(val){ const sorted = [...filteredProds]; if(val==='price-asc') sorted.sort((a,b)=>a.price-b.price); else if(val==='price-desc') sorted.sort((a,b)=>b.price-a.price); else if(val==='name') sorted.sort((a,b)=>a.name.localeCompare(b.name)); else if(val==='rating') sorted.sort((a,b)=>b.rating-a.rating); document.getElementById('catGrid').innerHTML = sorted.map(productCard).join(''); }
+function resetFilters(){ document.querySelectorAll('.filter-opts input').forEach(c=>c.checked=false); document.getElementById('pMin').value=''; document.getElementById('pMax').value=''; const searchIn = document.getElementById('searchIn'); if(searchIn) searchIn.value=''; applyFilters(); }
+function doSearch(q){ if(q.length>0){ nav('catalog'); applyFilters(); } }
+function renderDetail(id){
+const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+const revs = REVIEWS.filter(r=>r.pid===id);
+const catNames = { face: currentLang==='ru'?'Для лица':'Бет үчүн', hair: currentLang==='ru'?'Для волос':'Чач үчүн', body: currentLang==='ru'?'Для тела':'Дене үчүн', men: currentLang==='ru'?'Для мужчин':'Эркектер үчүн', makeup: currentLang==='ru'?'Макияж':'Макияж', gifts: currentLang==='ru'?'Подарочные наборы':'Белек топтомдору' };
+const countdown = p.saleEnd?renderCountdown(p.saleEnd):'';
+document.getElementById('productDetail').innerHTML=`<div class="breadcrumb"><a onclick="nav('home')">${currentLang==='ru'?'Главная':'Башкы бет'}</a><span class="sep">›</span><a onclick="nav('catalog')">${currentLang==='ru'?'Каталог':'Каталог'}</a><span class="sep">›</span><a onclick="nav('catalog',{cat:'${p.cat}'})">${catNames[p.cat]}</a><span class="sep">›</span><span class="cur">${p.name}</span></div><div class="detail-grid"><div class="gallery"><div class="main-img"><img src="${p.img}" id="mainImg" alt="${p.name}"></div></div><div><div class="d-brand">${p.brand}</div><h1 class="d-name">${p.name}</h1><div class="d-rating"><span class="stars">${stars(p.rating)}</span> ${p.rating} · ${p.reviews} ${currentLang==='ru'?'отзывов':'пикир'}</div><div class="d-price"><span class="now">${p.price.toLocaleString()} сом</span>${p.oldPrice?`<span class="old">${p.oldPrice.toLocaleString()} сом</span>`:''}</div>${countdown}<p class="d-desc">${p.desc}</p><div class="d-meta"><div class="d-meta-row"><i class="fas fa-spa"></i><span><strong>${currentLang==='ru'?'Тип:':'Тип:'}</strong> ${p.type||'-'}</span></div><div class="d-meta-row"><i class="fas fa-flask"></i><span><strong>${currentLang==='ru'?'Объём:':'Көлөм:'}</strong> ${p.vol||'-'}</span></div></div><div class="qty-row"><label>${currentLang==='ru'?'Количество:':'Саны:'}</label><div class="qty-ctrl"><button class="qty-btn" onclick="chQty(-1)">−</button><input class="qty-in" type="number" value="1" min="1" max="10" id="qtyIn"><button class="qty-btn" onclick="chQty(1)">+</button></div></div><div class="d-actions"><button class="btn btn-primary" onclick="addCart(${p.id},+document.getElementById('qtyIn').value)"><i class="fas fa-shopping-bag"></i> ${currentLang==='ru'?'В корзину':'Себетке'}</button><button class="btn btn-ghost" onclick="toggleWish(${p.id})" id="wishBtn${p.id}"><i class="${wishlist.includes(p.id)?'fas':'far'} fa-heart"></i></button></div><div class="d-social"><a class="btn btn-whatsapp" href="https://wa.me/996555680314?text=Здравствуйте!%20Интересует%20товар:%20${encodeURIComponent(p.name)}" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a><a class="btn btn-outline" href="https://www.instagram.com/s__ydykova" target="_blank"><i class="fab fa-instagram"></i> Instagram</i></a></div></div></div><div class="tabs"><div class="tab-nav"><button class="tab-btn active" onclick="switchTab(this,'t-desc')">${currentLang==='ru'?'Описание':'Сүрөттөмө'}</button><button class="tab-btn" onclick="switchTab(this,'t-ing')">${currentLang==='ru'?'Состав':'Курамы'}</button><button class="tab-btn" onclick="switchTab(this,'t-rev')">${currentLang==='ru'?'Отзывы':'Пикирлер'} (${revs.length})</button></div><div class="tab-pane active" id="t-desc"><p style="color:var(--text-mid);line-height:1.8">${p.desc}</p></div><div class="tab-pane" id="t-ing"><p style="color:var(--text-soft);margin-bottom:14px;font-size:.85rem">${currentLang==='ru'?'Основные ингредиенты:':'Негизги компоненттер:'}</p><div class="ing-tags">${(p.ing||[]).map(i=>`<span class="ing-tag">${i}</span>`).join('')}</div></div><div class="tab-pane" id="t-rev">${revs.length?revs.map(r=>`<div class="review"><div class="review-head"><div class="r-avatar">${r.name[0]}</div><div><div class="r-name">${r.name}</div><div class="r-date">${r.date}</div></div></div><div class="r-stars">${'★'.repeat(r.r)}${'☆'.repeat(5-r.r)}</div><p class="r-text">${r.text}</p></div>`).join(''):`<p style="color:var(--text-soft);text-align:center;padding:40px">${currentLang==='ru'?'Пока нет отзывов. Будьте первым!':'Азырынча пикир жок. Биринчи болуңуз!'}</p>`}<div class="review-form"><h3>${currentLang==='ru'?'Оставить отзыв':'Пикир калтыруу'}</h3><div class="form-group"><label>${currentLang==='ru'?'Имя':'Аты'}</label><input type="text" id="rName" placeholder="${currentLang==='ru'?'Ваше имя':'Сиздин атыңыз'}"></div><div class="form-group"><label>${currentLang==='ru'?'Оценка':'Баалоо'}</label><div class="star-pick" id="starPick">${[1,2,3,4,5].map(i=>`<i class="fas fa-star" onclick="pickStar(${i})"></i>`).join('')}</div></div><div class="form-group"><label>${currentLang==='ru'?'Отзыв':'Пикир'}</label><textarea id="rText" placeholder="${currentLang==='ru'?'Напишите ваш отзыв...':'Пикириңизди жазыңыз...'}"></textarea></div><button class="btn btn-primary" onclick="submitReview(${p.id})"><i class="fas fa-paper-plane"></i> ${currentLang==='ru'?'Отправить':'Жөнөтүү'}</button></div></div></div>`;
+currentRating=0;
+}
+function chQty(d){const i=document.getElementById('qtyIn');let v=+i.value+d;i.value=Math.max(1,Math.min(10,v));}
+function switchTab(btn,id){ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active')); btn.classList.add('active'); document.getElementById(id).classList.add('active'); }
+function pickStar(n){ currentRating=n; document.querySelectorAll('#starPick i').forEach((s,i)=>s.classList.toggle('lit',i<n)); }
+function submitReview(pid){ const name=document.getElementById('rName').value.trim(), text=document.getElementById('rText').value.trim(); if(!name||!text||!currentRating){toast(currentLang==='ru'?'Заполните все поля и поставьте оценку':'Бардык талааларды толтуруңуз жана баа коюңуз','err');return;} REVIEWS.push({pid,name,date:currentLang==='ru'?'Только что':'Азыр',r:currentRating,text}); localStorage.setItem('nb_reviews', JSON.stringify(REVIEWS)); toast(currentLang==='ru'?'Спасибо за отзыв!':'Пикириңиз үчүн рахмат!','success'); renderDetail(pid); }
+function addCart(id,qty=1){ const ex=cart.find(i=>i.id===id); if(ex) ex.qty+=qty; else cart.push({id,qty}); saveCart(); toast(currentLang==='ru'?'Товар добавлен в корзину ✓':'Товар себетке кошулду ✓','success'); }
+function removeCart(id){cart=cart.filter(i=>i.id!==id);saveCart();renderCart();}
+function updCartQty(id,q){ if(q<1){removeCart(id);return;} if(q>10)return; const it=cart.find(i=>i.id===id); if(it){it.qty=q;saveCart();renderCart();} }
+function saveCart(){ localStorage.setItem('nb_cart',JSON.stringify(cart)); updateBadges(); }
+function updateBadges(){
+const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+const cartBadge = document.getElementById('cartBadge');
+if(cartBadge){
+cartBadge.textContent = cartCount;
+cartBadge.style.display = cartCount > 0 ? 'flex' : 'none';
+}
+const wishCount = wishlist.length;
+const wishBadge = document.getElementById('wishBadge');
+if(wishBadge){
+wishBadge.textContent = wishCount;
+wishBadge.style.display = wishCount > 0 ? 'flex' : 'none';
+}
+}
+function renderCart(){
+const el=document.getElementById('cartContent');
+if(!cart.length){ const emptyText = currentLang==='ru' ? 'Корзина пуста' : 'Себет бош'; const addText = currentLang==='ru' ? 'Добавьте товары из каталога' : 'Каталогдон товарларды кошуңуз'; const catalogBtn = currentLang==='ru' ? 'В каталог' : 'Каталогго'; el.innerHTML=`<div class="cart-empty"><i class="fas fa-shopping-bag"></i><h3>${emptyText}</h3><p>${addText}</p><button class="btn btn-primary" onclick="nav('catalog')"><i class="fas fa-shopping-bag"></i> ${catalogBtn}</button></div>`; return; }
+const sub=cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0), n=cart.reduce((s,i)=>s+i.qty,0), freeShip=sub>=3000;
+const itemsText = currentLang==='ru' ? `Товары (${n} шт)` : `Товарлар (${n} даана)`, deliveryText = currentLang==='ru' ? 'Доставка' : 'Жеткирүү';
+const freeDeliveryText = currentLang==='ru' ? '✅ Бесплатная доставка!' : '✅ Акысыз жеткирүү!', untilFreeText = currentLang==='ru' ? 'До бесплатной доставки: ' : 'Акысыз жеткирүүгө чейин: ';
+const promoPlaceholder = currentLang==='ru' ? 'Промокод' : 'Промокод', applyBtn = currentLang==='ru' ? 'Применить' : 'Колдонуу';
+const totalText = currentLang==='ru' ? 'Итого' : 'Жалпы', checkoutBtn = currentLang==='ru' ? 'Оформить заказ' : 'Заказ берүү', continueBtn = currentLang==='ru' ? 'Продолжить покупки' : 'Сатып алууну улантуу';
+el.innerHTML=`<div class="cart-layout"><div class="cart-items">${cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);if(!p) return '';return `<div class="cart-item"><div class="ci-img"><img src="${p.img}" alt="${p.name}"></div><div class="ci-info"><div class="ci-brand">${p.brand}</div><div class="ci-name">${p.name}</div><div class="ci-price">${(p.price*i.qty).toLocaleString()} сом</div><div class="ci-foot"><div class="qty-ctrl"><button class="qty-btn" onclick="updCartQty(${p.id},${i.qty-1})">−</button><input class="qty-in" type="number" value="${i.qty}" min="1" max="10" onchange="updCartQty(${p.id},+this.value)"><button class="qty-btn" onclick="updCartQty(${p.id},${i.qty+1})">+</button></div><button class="ci-del" onclick="removeCart(${p.id})"><i class="fas fa-trash-alt"></i> ${currentLang==='ru'?'Удалить':'Өчүрүү'}</button></div></div></div>`;}).join('')}</div><div class="cart-summary"><h3>${totalText}</h3><div class="s-row"><span class="lbl">${itemsText}</span><span>${sub.toLocaleString()} сом</span></div><div class="s-row"><span class="lbl">${deliveryText}</span><span>${freeShip?(currentLang==='ru'?'Бесплатно':'Акысыз'):'350 сом'}</span></div><div class="free-del-bar">${freeShip?freeDeliveryText:(untilFreeText+(5000-sub).toLocaleString()+' сом')}</div><div class="promo-row"><input placeholder="${promoPlaceholder}" id="promoIn"><button class="btn btn-ghost btn-sm" onclick="applyPromo()">${applyBtn}</button></div><div class="s-row total"><span>${totalText}</span><span>${(sub+(freeShip?0:350)).toLocaleString()} сом</span></div><button class="btn btn-primary btn-full" style="margin-top:14px" onclick="nav('checkout')"><i class="fas fa-lock"></i> ${checkoutBtn}</button><button class="btn btn-ghost btn-full btn-sm" style="margin-top:8px" onclick="nav('catalog')">${continueBtn}</button></div></div>`;
+}
+function applyPromo(){ const code=document.getElementById('promoIn').value.trim().toUpperCase(); if(code==='NUSKAY20') toast(currentLang==='ru'?'Промокод применён! Скидка 20%':'Промокод колдонулду! 20% жеңилдик','success'); else toast(currentLang==='ru'?'Неверный промокод':'Туура эмес промокод','err'); }
+function renderCoSummary(){
+const el=document.getElementById('coSummary'); if(!el) return;
+const sub=cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0), del=sub>=3000?0:deliveryCost, n=cart.reduce((s,i)=>s+i.qty,0);
+const itemsText = currentLang==='ru' ? `Товары (${n})` : `Товарлар (${n})`, deliveryText = currentLang==='ru' ? 'Доставка' : 'Жеткирүү';
+const freeText = currentLang==='ru' ? 'Бесплатно' : 'Акысыз', totalText = currentLang==='ru' ? 'Итого' : 'Жалпы';
+el.innerHTML=`<h3 style="font-family:var(--heading);font-size:1.3rem;margin-bottom:20px">${currentLang==='ru'?'Ваш заказ':'Сиздин заказ'}</h3>${cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);if(!p) return '';return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)"><div style="width:48px;height:48px;border-radius:8px;overflow:hidden;flex-shrink:0"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover" alt=""></div><div style="flex:1;font-size:.83rem;font-weight:500">${p.name}<br><span style="color:var(--text-soft)">× ${i.qty}</span></div><div style="font-weight:700;font-size:.88rem">${(p.price*i.qty).toLocaleString()} сом</div></div>`;}).join('')}<div class="s-row" style="margin-top:16px"><span class="lbl">${itemsText}</span><span>${sub.toLocaleString()} сом</span></div><div class="s-row"><span class="lbl">${deliveryText}</span><span>${del===0?freeText:del+' сом'}</span></div><div class="s-row total"><span>${totalText}</span><span>${(sub+del).toLocaleString()} сом</span></div>`;
+}
+function pickDelivery(el,cost){ document.querySelectorAll('.delivery-option').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); el.querySelector('input').checked=true; deliveryCost=cost; renderCoSummary(); }
+function pickPayment(el,method){ document.querySelectorAll('.payment-method').forEach(m=>m.classList.remove('sel')); el.classList.add('sel'); el.querySelector('input').checked=true; selectedPayment=method; }
+function placeOrder(){
+const name=document.getElementById('coName').value.trim(), phone=document.getElementById('coPhone').value.trim(), city=document.getElementById('coCity').value, addr=document.getElementById('coAddr').value.trim();
+const requiredText = currentLang==='ru' ? 'Заполните все обязательные поля!' : 'Бардык милдеттүү талааларды толтуруңуз!', emptyCartText = currentLang==='ru' ? 'Корзина пуста!' : 'Себет бош!';
+if(!name||!phone||!city||!addr){toast(requiredText,'err');return;} if(!cart.length){toast(emptyCartText,'err');return;}
+const sub=cart.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0);},0), del=sub>=3000?0:deliveryCost;
+const surname=document.getElementById('coSurname').value.trim(), email=document.getElementById('coEmail').value.trim(), comment=document.getElementById('coComment').value.trim();
+const delType=document.querySelector('.delivery-option.sel input')?.parentElement.querySelector('h4')?.textContent||'';
+const paymentText=selectedPayment==='online'?(currentLang==='ru'?'💳 Онлайн':'💳 Онлайн'):(currentLang==='ru'?'💵 Наличные':'💵 Колго');
+const productNames = cart.map(i => {
+    const p = PRODUCTS.find(x => x.id === i.id);
+    return p ? `${p.name} (x${i.qty})` : 'Товар';
+}).join(', ');
+let msg=` *${currentLang==='ru'?'Новый заказ — Nuskay Beauty':'Жаңы заказ — Nuskay Beauty'}*\n`;
+msg+=`${currentLang==='ru'?'👤 *Клиент:*':'👤 *Кардар:*'} ${name} ${surname}\n📞 *${currentLang==='ru'?'Телефон:':'Телефон:'}* ${phone}\n`;
+if(email) msg+=`📧 *Email:* ${email}\n`; 
+msg+=`🏙 *${currentLang==='ru'?'Город:':'Шаар:'}* ${city}\n*${currentLang==='ru'?'Адрес:':'Дарек:'}* ${addr}\n`;
+msg+=`🚚 *${currentLang==='ru'?'Доставка:':'Жеткирүү:'}* ${delType}\n💰 *${currentLang==='ru'?'Оплата:':'Төлөө:'}* ${paymentText}\n`;
+if(comment) msg+=`💬 *${currentLang==='ru'?'Комментарий:':'Комментарий:'}* ${comment}\n`; 
+msg+=`\n*${currentLang==='ru'?'Товары:':'Товарлар:'}*\n`;
+cart.forEach(i=>{const p=PRODUCTS.find(x=>x.id===i.id);if(p) msg+=`• ${p.name} × ${i.qty} = ${(p.price*i.qty).toLocaleString()} сом\n`;});
+msg+=`\n💰 *${currentLang==='ru'?'Сумма товаров:':'Товарлардын суммасы:'}* ${sub.toLocaleString()} сом\n🚚 *${currentLang==='ru'?'Доставка:':'Жеткирүү:'}* ${del===0?(currentLang==='ru'?'Бесплатно':'Акысыз'):del+' сом'}\n`;
+msg+=`💵 *${currentLang==='ru'?'ИТОГО:':'ЖАЛПЫ:'} ${(sub+del).toLocaleString()} сом*`;
+const orderId=Date.now(); 
+orders.push({id:orderId,name:name+' '+surname,phone,city,addr,total:sub+del,payment:selectedPayment,productNames:productNames,status:currentLang==='ru'?'Новый':'Жаңы',date:new Date().toLocaleString()});
+localStorage.setItem('nb_orders',JSON.stringify(orders));
+const waUrl=`https://wa.me/996555680314?text=${encodeURIComponent(msg)}`; window.open(waUrl,'_blank');
+document.getElementById('successModal').classList.add('open'); cart=[]; saveCart();
+}
+function closeModal(){ document.getElementById('successModal').classList.remove('open'); nav('home'); }
+function toggleWish(id,btn){ const idx=wishlist.indexOf(id); if(idx>-1){wishlist.splice(idx,1);toast(currentLang==='ru'?'Удалено из избранного':'Тандалгандардан өчүрүлдү','info');} else{wishlist.push(id);toast(currentLang==='ru'?'Добавлено в избранное ♡':'Тандалгандарга кошулду ♡','success');} localStorage.setItem('nb_wish',JSON.stringify(wishlist)); updateBadges(); if(btn){btn.classList.toggle('active',wishlist.includes(id));btn.querySelector('i').className=wishlist.includes(id)?'fas fa-heart':'far fa-heart';} const wb=document.getElementById('wishBtn'+id); if(wb) wb.querySelector('i').className=wishlist.includes(id)?'fas fa-heart':'far fa-heart'; }
+function renderWishlist(){ const grid=document.getElementById('wishGrid'); const prods=PRODUCTS.filter(p=>wishlist.includes(p.id)); const emptyText = currentLang==='ru' ? 'Избранное пусто' : 'Тандалгандар бош'; if(!prods.length){grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-soft)"><i class="far fa-heart" style="font-size:3rem;color:var(--rose-light);display:block;margin-bottom:16px"></i>${emptyText}</div>`;} else { grid.innerHTML=prods.map(productCard).join(''); } }
+function renderBrands(){ const grid = document.getElementById('brandsGrid'); if(!BRANDS_DATA.length){ grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-soft)">${currentLang==='ru'?'Бренды будут добавлены администратором':'Бренддер админ тарабынан кошулат'}</div>`; return; } grid.innerHTML=BRANDS_DATA.map(b=>`<div class="brand-chip" onclick="nav('catalog')"><img src="${b.img}" alt="${b.name}"><h4>${b.name}</h4><span>${b.country}</span></div>`).join(''); }
+function switchAdminTab(tab){ document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active')); event.currentTarget.classList.add('active'); document.getElementById('admin-'+tab).classList.add('active'); if(tab==='products') renderAdminProducts(); if(tab==='orders') renderAdminOrders(); if(tab==='reviews') renderAdminReviews(); }
+function closeTab(e,tab){ e.stopPropagation(); document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active')); }
+function renderAdmin(){ if(!isAdmin && !checkAdminSession()){ openAdmin(); return; } renderAdminProducts(); }
+function renderAdminProducts(){
+const tbody=document.getElementById('adminProductsTable');
+if(!PRODUCTS.length){
+tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--text-soft)">${currentLang==='ru'?'Товары не найдены. Добавьте новые товары!':'Товарлар табылган жок. Жаңы товарлар кошуңуз!'}</td></tr>`;
+return;
+}
+tbody.innerHTML=PRODUCTS.map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.brand}</td><td>${p.price} сом</td><td>${p.cat}</td><td><button class="btn btn-sm btn-outline" onclick="editProduct(${p.id})"><i class="fas fa-edit"></i></button><button class="btn btn-sm" style="background:#E85555;color:#fff" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+function renderAdminOrders(){ 
+const tbody=document.getElementById('adminOrdersTable'); 
+if(!orders.length){ tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;color:var(--text-soft)">${currentLang==='ru'?'Нет заказов':'Заказдар жок'}</td></tr>`; return; } 
+tbody.innerHTML=orders.map(o=>`<tr>
+<td>${o.id}</td>
+<td>${o.name}</td>
+<td style="font-size:.8rem;max-width:200px;word-wrap:break-word">${o.productNames || '-'}</td>
+<td>${o.phone}</td>
+<td>${o.total} сом</td>
+<td>${o.payment==='online'?(currentLang==='ru'?'💳 Онлайн':'💳 Онлайн'):(currentLang==='ru'?'💵 Наличные':'💵 Колго')}</td>
+<td>${o.date}</td>
+</tr>`).join(''); 
+}
+function renderAdminReviews(){
+const tbody=document.getElementById('adminReviewsTable');
+if(!REVIEWS.length){ tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;color:var(--text-soft)">${currentLang==='ru'?'Нет отзывов':'Пикирлер жок'}</td></tr>`; return; }
+tbody.innerHTML=REVIEWS.map((r, index)=>{
+const prod = PRODUCTS.find(p => p.id === r.pid);
+const prodName = prod ? prod.name : 'Товар удален';
+return `<tr>
+<td>${index + 1}</td>
+<td style="max-width:150px;word-wrap:break-word;font-size:.85rem">${prodName}</td>
+<td>${r.name}</td>
+<td>${'★'.repeat(r.r)}${'☆'.repeat(5-r.r)}</td>
+<td style="max-width:250px;word-wrap:break-word;font-size:.85rem">${r.text}</td>
+<td><button class="btn btn-sm" style="background:#E85555;color:#fff" onclick="deleteReview(${index})"><i class="fas fa-trash"></i> ${currentLang==='ru'?'Удалить':'Өчүрүү'}</button></td>
+</tr>`;
+}).join('');
+}
+function deleteReview(index){
+const confirmText = currentLang === 'ru' ? 'Удалить этот отзыв?' : 'Бул пикирди өчүрөсүзбү?';
+if(confirm(confirmText)){
+REVIEWS.splice(index, 1);
+localStorage.setItem('nb_reviews', JSON.stringify(REVIEWS));
+renderAdminReviews();
+toast(currentLang==='ru'?'Отзыв удалён':'Пикир өчүрүлдү','success');
+}
+}
+function switchImgTab(tab){
+const urlTab = document.getElementById('imgTabUrl');
+const fileTab = document.getElementById('imgTabFile');
+const urlInput = document.getElementById('imgUrlInput');
+const fileInput = document.getElementById('imgFileInput');
+if(tab === 'url'){
+urlTab.classList.add('active');
+fileTab.classList.remove('active');
+urlInput.style.display = 'block';
+fileInput.style.display = 'none';
+uploadedImgData = '';
+} else {
+urlTab.classList.remove('active');
+fileTab.classList.add('active');
+urlInput.style.display = 'none';
+fileInput.style.display = 'block';
+document.getElementById('newProdImg').value = '';
+}
+}
+function handleFileSelect(event){
+const file = event.target.files[0];
+if(!file) return;
+processImageFile(file);
+}
+function processImageFile(file){
+const t = translations[currentLang];
+if(!file.type.match('image.*')){
+toast(t.upload_invalid || 'Неверный формат файла', 'err');
+return;
+}
+if(file.size > 2 * 1024 * 1024){
+toast(t.upload_too_big || 'Файл слишком большой (макс. 2MB)', 'err');
+return;
+}
+const progress = document.getElementById('uploadProgress');
+progress.classList.add('active');
+const reader = new FileReader();
+reader.onload = function(e){
+uploadedImgData = e.target.result;
+const preview = document.getElementById('imgPreview');
+const previewImg = document.getElementById('imgPreviewImg');
+previewImg.src = uploadedImgData;
+preview.classList.add('active');
+setTimeout(() => {
+progress.classList.remove('active');
+toast(t.upload_success || 'Изображение загружено! ✓', 'success');
+}, 800);
+};
+reader.onerror = function(){
+progress.classList.remove('active');
+toast(t.upload_error || 'Ошибка загрузки файла', 'err');
+};
+reader.readAsDataURL(file);
+}
+function removePreviewImg(){
+uploadedImgData = '';
+const preview = document.getElementById('imgPreview');
+preview.classList.remove('active');
+document.getElementById('imgPreviewImg').src = '';
+const fileInput = document.getElementById('imgFileInput');
+if(fileInput) fileInput.value = '';
+}
+document.addEventListener('DOMContentLoaded', function(){
+const uploadArea = document.getElementById('fileUploadArea');
+if(uploadArea){
+['dragenter', 'dragover'].forEach(evt => {
+uploadArea.addEventListener(evt, (e) => {
+e.preventDefault();
+e.stopPropagation();
+uploadArea.classList.add('dragover');
+});
+});
+['dragleave', 'drop'].forEach(evt => {
+uploadArea.addEventListener(evt, (e) => {
+e.preventDefault();
+e.stopPropagation();
+uploadArea.classList.remove('dragover');
+});
+});
+uploadArea.addEventListener('drop', (e) => {
+const files = e.dataTransfer.files;
+if(files.length > 0){
+processImageFile(files[0]);
+}
+});
+}
+});
+function addNewProduct(e){
+e.preventDefault();
+const urlImg = document.getElementById('newProdImg').value;
+const finalImg = uploadedImgData || urlImg || 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=400&fit=crop';
+const ingRaw = document.getElementById('newProdIng').value.trim();
+const ingredients = ingRaw ? ingRaw.split(',').map(s => s.trim()).filter(Boolean) : [currentLang==='ru'?'Новый ингредиент':'Жаңы компонент'];
+const newProd = {
+id: Date.now(),
+name: document.getElementById('newProdName').value,
+brand: document.getElementById('newProdBrand').value,
+price: +document.getElementById('newProdPrice').value,
+oldPrice: document.getElementById('newProdOldPrice').value ? +document.getElementById('newProdOldPrice').value : null,
+cat: document.getElementById('newProdCat').value,
+img: finalImg,
+rating: 4.5,
+reviews: 0,
+badge: 'new',
+desc: document.getElementById('newProdDesc').value,
+ing: ingredients,
+type: document.getElementById('newProdType').value || (currentLang==='ru'?'Для всех типов':'Бардык типтер үчүн'),
+vol: document.getElementById('newProdVol').value || '1 шт',
+saleEnd: new Date(Date.now() + 7*24*60*60*1000).toISOString()
+};
+PRODUCTS.push(newProd);
+localStorage.setItem('nb_products', JSON.stringify(PRODUCTS));
+toast(currentLang==='ru'?'Товар добавлен! ✨':'Товар кошулду! ✨','success');
+e.target.reset();
+uploadedImgData = '';
+document.getElementById('imgPreview').classList.remove('active');
+document.getElementById('imgPreviewImg').src = '';
+switchImgTab('url');
+renderAdminProducts();
+renderBrandList();
+renderPopular();
+if(document.getElementById('catGrid')) applyFilters();
+}
+function editProduct(id){
+const p=PRODUCTS.find(x=>x.id===id);
+if(!p) return;
+const newName=prompt(currentLang==='ru'?'Новое название:':'Жаңы аталышы:',p.name);
+if(newName) {
+p.name=newName;
+localStorage.setItem('nb_products', JSON.stringify(PRODUCTS));
+}
+renderAdminProducts();
+}
+function deleteProduct(id){
+const confirmText = currentLang === 'ru' ? 'Удалить товар?' : 'Товарды өчүрүү?';
+if(confirm(confirmText)){
+PRODUCTS=PRODUCTS.filter(p=>p.id!==id);
+localStorage.setItem('nb_products', JSON.stringify(PRODUCTS));
+renderAdminProducts();
+toast(currentLang==='ru'?'Товар удалён':'Товар өчүрүлдү','success');
+}
+}
+function toast(msg,type='info'){ const el=document.getElementById('toastContainer'); const t=document.createElement('div'); t.className=`toast ${type}`; const icon=type==='success'?'fa-check-circle':type==='err'?'fa-exclamation-circle':'fa-info-circle'; t.innerHTML=`<i class="fas ${icon}"></i><span>${msg}</span><button class="toast-x" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>`; el.appendChild(t); setTimeout(()=>{if(t.parentElement){t.style.opacity='0';t.style.transform='translateX(120%)';t.style.transition='all .3s';setTimeout(()=>t.remove(),300);}},3500); }
+function toggleTheme(){ const d=document.documentElement; const t=d.getAttribute('data-theme')==='light'?'dark':'light'; d.setAttribute('data-theme',t); localStorage.setItem('nb_theme',t); document.getElementById('themeBtn').querySelector('i').className=t==='light'?'fas fa-moon':'fas fa-sun'; }
+function openMob(){
+const overlay = document.getElementById('mobOverlay');
+overlay.style.display = 'flex';
+setTimeout(() => overlay.classList.add('open'), 10);
+}
+function closeMobBtn(){
+const overlay = document.getElementById('mobOverlay');
+overlay.classList.remove('open');
+setTimeout(() => { if(!overlay.classList.contains('open')) overlay.style.display = 'none'; }, 400);
+}
+function closeMob(e){ if(e.target === document.getElementById('mobOverlay')) closeMobBtn(); }
+function openMobFilter(){
+syncMobFilter();
+const overlay = document.getElementById('mobFilterOverlay');
+overlay.style.display = 'block';
+setTimeout(() => overlay.classList.add('open'), 10);
+document.body.style.overflow = 'hidden';
+}
+function closeMobFilterBtn(){
+const overlay = document.getElementById('mobFilterOverlay');
+overlay.classList.remove('open');
+setTimeout(() => {
+if(!overlay.classList.contains('open')) overlay.style.display = 'none';
+}, 400);
+document.body.style.overflow = '';
+}
+function closeMobFilter(e){
+if(e.target === document.getElementById('mobFilterOverlay')) closeMobFilterBtn();
+}
+function syncMobFilter(){
+const panel = document.querySelector('.filters-panel');
+const mobContent = document.getElementById('mobFilterContent');
+if(panel && mobContent){
+mobContent.innerHTML = panel.innerHTML;
+const catChecked = document.querySelector('.filters-panel input[name="category"]:checked');
+if(catChecked){
+const mobCat = mobContent.querySelector(`input[name="category"][value="${catChecked.value}"]`);
+if(mobCat) mobCat.checked = true;
+}
+const pMin = document.getElementById('pMin').value;
+const pMax = document.getElementById('pMax').value;
+const mobMin = mobContent.querySelectorAll('input[type="number"]')[0];
+const mobMax = mobContent.querySelectorAll('input[type="number"]')[1];
+if(mobMin) mobMin.value = pMin;
+if(mobMax) mobMax.value = pMax;
+mobContent.querySelectorAll('input[type="checkbox"]').forEach(c => {
+const brand = c.value;
+const desktopCb = document.querySelector(`#brandFilters input[value="${brand}"]`);
+if(desktopCb) c.checked = desktopCb.checked;
+c.addEventListener('change', () => {
+if(desktopCb) desktopCb.checked = c.checked;
+});
+});
+const mobNums = mobContent.querySelectorAll('input[type="number"]');
+if(mobNums[0]) mobNums[0].addEventListener('input', (e) => { document.getElementById('pMin').value = e.target.value; });
+if(mobNums[1]) mobNums[1].addEventListener('input', (e) => { document.getElementById('pMax').value = e.target.value; });
+}
+}
+window.addEventListener('scroll',()=>{ document.getElementById('header').classList.toggle('scrolled',window.scrollY>40); });
+document.addEventListener('DOMContentLoaded',()=>{
+const t=localStorage.getItem('nb_theme')||'light'; document.documentElement.setAttribute('data-theme',t);
+document.getElementById('themeBtn').querySelector('i').className=t==='light'?'fas fa-moon':'fas fa-sun';
+currentLang = localStorage.getItem('nb_lang') || 'ru';
+document.getElementById('langBtn').textContent = currentLang === 'ru' ? 'РУ' : 'КГ';
+document.body.setAttribute('data-lang', currentLang);
+applyTranslations();
+if(checkAdminSession()) isAdmin=true;
+saveCart();
+renderPopular();
+renderBrandList();
+const h=location.hash.replace('#','');
+if(h && document.getElementById('page-'+h)) nav(h);
+function updateSaleTimers() {
+document.querySelectorAll('.sale-timer-live').forEach(el => {
+const endDate = el.dataset.end;
+if (!endDate) return;
+const diff = new Date(endDate).getTime() - Date.now();
+if (diff <= 0) {
+el.textContent = currentLang === 'ru' ? 'Акция бүттү' : 'Акция бүттү';
+el.style.color = '#999';
+return;
+}
+const d = Math.floor(diff / 86400000);
+const h = Math.floor((diff % 86400000) / 3600000);
+const m = Math.floor((diff % 3600000) / 60000);
+const s = Math.floor((diff % 60000) / 1000);
+el.textContent = `${d}д:${String(h).padStart(2,'0')}ч:${String(m).padStart(2,'0')}м:${String(s).padStart(2,'0')}с`;
+});
+}
+updateSaleTimers();
+setInterval(updateSaleTimers, 1000);
+setInterval(()=>{
+if(document.getElementById('catGrid')){
+const currentHTML=document.getElementById('catGrid').innerHTML;
+const newHTML=filteredProds.map(productCard).join('');
+if(currentHTML!==newHTML) document.getElementById('catGrid').innerHTML=newHTML;
+}
+},60000);
+});
+</script>
+</body>
+</html>
+<script src="https://code.jivo.ru/widget/psRz4IBsYa" async></script>
